@@ -432,6 +432,8 @@ for lname, cx in (('SH-01 FF CEILING PLAN', (27.93 + 47.95) / 2), ('SH-02 SECTIO
     layer('G-ANNO-VPRT', 8); d.layers.get('G-ANNO-VPRT').dxf.plot = 0
     log.append(f'layout {lname}: A3 1:70')
 
+for _m in msp.query('MTEXT'):
+    if 'ARCH - 0007 - R08' in _m.text: _m.dxf.char_height = 0.17
 d.saveas(OUT)
 open('rev08_log.txt', 'w').write('\n'.join(log))
 print('\n'.join(log[-15:])); print('saved', OUT)
