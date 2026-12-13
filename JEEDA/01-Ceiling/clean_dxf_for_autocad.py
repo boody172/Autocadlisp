@@ -31,6 +31,21 @@ for e in list(db.values()):
     if e.is_alive and e.has_extension_dict:
         xd = e.get_extension_dict()
         if len(xd) == 0: e.discard_extension_dict()
+
+# --- editability: drop reactors that point to deleted objects, unlock all layers
+db = d.entitydb; nre = 0
+for e in list(db.values()):
+    try:
+        r = e.reactors
+    except Exception:
+        continue
+    if r:
+        keep = [h for h in r if h in db and db[h].is_alive]
+        if len(keep) != len(r):
+            nre += len(r) - len(keep); e.set_reactors(keep)
+for l in d.layers:
+    if l.is_locked(): l.unlock()
+print('dangling reactors removed', nre)
 a = d.audit()
 d.saveas(sys.argv[2])
 print('removed', dict(removed), '| audit errors', len(a.errors), 'fixes', len(a.fixes))

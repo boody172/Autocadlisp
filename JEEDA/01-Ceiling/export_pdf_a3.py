@@ -10,7 +10,7 @@ src, out = sys.argv[1], sys.argv[2]
 d = ezdxf.readfile(src); msp = d.modelspace()
 SC = 70.0; PW, PH = 297.0, 420.0          # A3 portrait, 1:70
 FY0, FY1 = -113.94, -85.79
-sheets = [(27.93, 47.95), (49.93, 69.95)]
+sheets = [(27.93, 47.95)]
 cache = {}
 for e in msp:
     try:
