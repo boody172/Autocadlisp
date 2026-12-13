@@ -206,7 +206,7 @@ text('SHEET 01 OF 01', 47.75, -111.33, 0.06, 'G-ANNO-TTLB', 'Century Gothic_2', 
 # ======================== TYPICAL DETAILS ON SHEET 01 (title-column free panel) - drawn x3.5 = 1:20 on A3 @ 1:70
 S = 3.5
 A = 'A-DETL-NEW'; layer(A, 7)
-DET_OVR = dict(DIM_OVR); DET_OVR.update(dimtxt=0.075, dimasz=0.05, dimexe=0.05, dimexo=0.03, dimgap=0.03,
+DET_OVR = dict(DIM_OVR); DET_OVR.update(dimtxt=0.09, dimasz=0.06, dimexe=0.05, dimexo=0.03, dimgap=0.03,
                                        dimdle=0.05, dimtxsty='JA-DETAIL', dimrnd=0.0005)
 def ddim(p1, p2, base, angle=0, dec=2, txt='<>'):
     ov = dict(DET_OVR); ov['dimlfac'] = 1 / S; ov['dimdec'] = dec
@@ -223,24 +223,24 @@ def hanger(x, top, bot):
     pl([(x, top), (x, bot)])
 def chan(x, y0):
     pl([(x - 0.014, y0), (x - 0.014, y0 + 0.027), (x + 0.014, y0 + 0.027), (x + 0.014, y0)], True)
-LX = 46.30                                    # label column
+LX = 45.98                                    # label column
 def lab(x, y, ly, s):
     a = P(x, y)
     msp.add_circle(a, 0.012, dxfattribs={'layer': 'G-ANNO-TEXT'})
     msp.add_lwpolyline([a, (LX - 0.06, ly), (LX - 0.02, ly)], dxfattribs={'layer': 'G-ANNO-TEXT'})
-    text(s, LX, ly, 0.075, 'G-ANNO-TEXT', 'JA-DETAIL', attach=4)
+    text(s, LX, ly, 0.09, 'G-ANNO-TEXT', 'JA-DETAIL', attach=4)
 def dtitle(code, s, y):
-    text(f'{code}  {s}', 43.98, y, 0.10, 'G-ANNO-SYMB', 'JA-DETAIL', attach=1)
-    msp.add_line((43.98, y - 0.13), (46.40, y - 0.13), dxfattribs={'layer': 'G-ANNO-SYMB'})
+    text(f'{code}  {s}', 43.98, y, 0.115, 'G-ANNO-SYMB', 'JA-DETAIL', attach=1)
+    msp.add_line((43.98, y - 0.15), (46.80, y - 0.15), dxfattribs={'layer': 'G-ANNO-SYMB'})
 sb, st, t = 0.17, 0.30, 0.0125              # slab bottom / top (above R.C.L.), board
 
-text('TYPICAL DETAILS - SCALE 1:20 - DIMENSIONS IN METERS', 43.98, -94.40, 0.085, 'G-ANNO-SYMB', 'JA-DETAIL', attach=1)
+text('TYPICAL DETAILS - SCALE 1:20 (METERS)', 43.98, -94.40, 0.10, 'G-ANNO-SYMB', 'JA-DETAIL', attach=1)
 for yy in (-96.86, -99.22):
     msp.add_line((43.92, yy), (47.88, yy), dxfattribs={'layer': 'G-ANNO-SYMB'})
 
 # ---------- D-01 : LINEAR LIGHT GROOVE (SEC-E2 / lobby)
-ox, oy = 45.20, -96.10
-g, X = 0.045, 0.26
+ox, oy = 45.05, -96.10
+g, X = 0.045, 0.22
 pl([(-X, st), (X, st), (X, sb), (-X, sb)], True); hatch([(-X, st), (X, st), (X, sb), (-X, sb)])
 pl([(-X, 0.0), (-g, 0.0), (-g, t), (-X, t)]); pl([(g, 0.0), (X, 0.0), (X, t), (g, t)])
 pl([(-g - 0.03, t), (-g, t), (-g, 0.075), (g, 0.075), (g, t), (g + 0.03, t)])
@@ -250,20 +250,20 @@ pl([(-X, t + 0.027), (-g - 0.059, t + 0.027)]); pl([(g + 0.059, t + 0.027), (X, 
 pl([(-X, 0.10), (X, 0.10)])
 for x in (-0.15, 0.15): hanger(x, sb, 0.10)
 ddim(P(-g, 0.0), P(g, 0.0), P(0, -0.05))
-ddim(P(g, 0.135), P(0.15, 0.135), P(0, 0.135), dec=3, txt='<> (MAX 0.30)')
-ddim(P(-g, 0.0), P(-g, 0.075), P(-0.29, 0), angle=90, dec=3)
-ddim(P(-X, 0.0), P(-X, sb), P(-0.33, 0), angle=90)
-lab(0.20, 0.25, -95.16, 'RC SLAB')
-lab(0.15, 0.13, -95.33, 'M6 HANGER')
-lab(0.22, 0.10, -95.50, 'MAIN + FURRING CHANNEL')
+ddim(P(g, 0.135), P(0.15, 0.135), P(0, 0.135), dec=3)
+ddim(P(-g, 0.0), P(-g, 0.075), P(-0.25, 0), angle=90, dec=3)
+ddim(P(-X, 0.0), P(-X, sb), P(-0.29, 0), angle=90)
+lab(0.18, 0.25, -95.16, 'RC SLAB')
+lab(0.15, 0.13, -95.33, 'M6 HANGER (MAX 0.30)')
+lab(0.19, 0.10, -95.50, 'MAIN + FURRING CHANNEL')
 lab(g, 0.06, -95.67, 'PLASTER-IN PROFILE')
 lab(0.0, 0.03, -95.84, 'LED STRIP - AS ELE R01')
-lab(0.22, 0.006, -96.01, 'GYPSUM BOARD 0.0125')
+lab(0.19, 0.006, -96.01, 'GYPSUM BOARD 0.0125')
 dtitle('D-01', 'LINEAR LIGHT GROOVE (SEC-E2)', -96.42)
 
 # ---------- D-02 : SHADOW GAP 0.02 (all rooms & toilets)
-ox, oy = 44.65, -98.45
-X = 0.42
+ox, oy = 44.55, -98.45
+X = 0.36
 pl([(-0.12, st), (X, st), (X, sb), (0.0, sb), (0.0, -0.08)]); pl([(-0.12, st), (-0.12, -0.08)])
 hatch([(-0.12, st), (X, st), (X, sb), (-0.12, sb)])
 hatch([(-0.12, sb), (0.0, sb), (0.0, -0.08), (-0.12, -0.08)], pat='AR-CONC', sc=0.012)
@@ -273,18 +273,18 @@ pl([(0.0, t + 0.04), (0.03, t + 0.04), (0.03, t)])
 pl([(0.03, t + 0.027), (X, t + 0.027)]); pl([(0.03, 0.10), (X, 0.10)])
 hanger(0.25, sb, 0.10)
 ddim(P(0.0, 0.0), P(0.02, 0.0), P(0, -0.075))
-ddim(P(0.0, 0.135), P(0.25, 0.135), P(0, 0.135), txt='<> (MAX 0.30)')
-lab(0.35, 0.25, -97.52, 'RC SLAB')
-lab(0.25, 0.12, -97.69, 'M6 HANGER')
+ddim(P(0.0, 0.135), P(0.25, 0.135), P(0, 0.135))
+lab(0.30, 0.25, -97.52, 'RC SLAB')
+lab(0.25, 0.12, -97.69, 'M6 HANGER (MAX 0.30)')
 lab(0.015, t + 0.035, -97.86, 'GALV. WALL CHANNEL')
 lab(0.0, 0.02, -98.03, 'SHADOW BEAD - GAP 0.02')
-lab(0.38, 0.006, -98.20, 'GYPSUM BOARD 0.0125 (MR)')
+lab(0.33, 0.006, -98.20, 'GYPSUM BOARD 0.0125 (MR)')
 lab(-0.06, -0.02, -98.47, 'WALL + PLASTER')
-dtitle('D-02', 'SHADOW GAP 0.02 - ALL ROOMS & TOILETS', -98.78)
+dtitle('D-02', 'SHADOW GAP 0.02 (ALL ROOMS)', -98.78)
 
 # ---------- D-03 : CH1 CHANDELIER SUPPORT (master bedroom)
-ox, oy = 45.20, -100.65
-X = 0.26
+ox, oy = 45.05, -100.65
+X = 0.22
 pl([(-X, st), (X, st), (X, sb), (-X, sb)], True); hatch([(-X, st), (X, st), (X, sb), (-X, sb)])
 pl([(-X, 0.0), (-0.06, 0.0), (-0.06, t), (-X, t)]); pl([(0.06, 0.0), (X, 0.0), (X, t), (0.06, t)])
 for x in (-0.20, 0.20): hanger(x, sb, t + 0.027); chan(x, t)
@@ -299,7 +299,7 @@ lab(0.0, sb + 0.03, -99.60, 'M10 ANCHOR TO SLAB')
 lab(0.0, 0.08, -99.77, 'ROD - LOAD NOT ON GYPSUM')
 lab(0.20, 0.10, -99.94, 'M6 HANGER')
 lab(0.10, t + 0.014, -100.11, 'TRIMMER CHANNEL')
-lab(0.23, 0.006, -100.28, 'GYPSUM BOARD 0.0125')
+lab(0.21, 0.006, -100.28, 'GYPSUM BOARD 0.0125')
 lab(0.13, -0.10, -101.00, 'CH1 - AS ELE R01')
 dtitle('D-03', 'CH1 CHANDELIER SUPPORT', -101.50)
 
