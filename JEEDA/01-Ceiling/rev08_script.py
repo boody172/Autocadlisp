@@ -371,6 +371,10 @@ for h, dy in (('312E8', -0.123), ('45444', +0.089)):
     log.append(f'TRACK {h} dy {dy:+.3f}')
 cloud(36.90, -97.22, 37.18, -95.38)
 rev_tag(35.95, -93.40); rev_tag(33.10, -95.85); rev_tag(37.30, -95.30)
+# dims exploded from GF lost their override: restore 0.10 text height in D-001
+for t in d.blocks.get('D-001_GROOVE_DETAIL_GF-R12').query('MTEXT'):
+    if t.dxf.char_height > 0.5 and t.plain_text().strip() in ('0.30', '0.13'):
+        t.dxf.char_height = 0.10; log.append(f'D-001 text {t.plain_text()} -> 0.10')
 # ---------- GENERAL NOTES
 notes = ('GENERAL NOTES:\\P'
          '1. ALL DIMENSIONS ARE IN METERS UNLESS OTHERWISE NOTED. LEVELS ARE FROM F.F.L.\\P'
