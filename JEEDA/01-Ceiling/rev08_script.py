@@ -9,6 +9,7 @@ E = d.entitydb
 log = []
 
 # ---------------------------------------------------------------- helpers
+if 'JA-DETAIL' not in d.styles: d.styles.add('JA-DETAIL', font='arial.ttf')
 DIM_OVR = dict(dimscale=1.0, dimtxt=0.1, dimasz=0.075, dimexe=0.075, dimexo=0.038,
                dimgap=0.05, dimdle=0.075, dimblk='OBLIQUE', dimtad=1, dimdec=2,
                dimlunit=2, dimtxsty='Century Gothic_B_2', dimclrd=252, dimclre=252, dimzin=0)
@@ -44,22 +45,22 @@ def redim(h, **pts):
     ov.render()
     log.append(f'DIM {h} = {e.get_measurement():.3f}')
 
-def lin_dim(p1, p2, base, angle=0, lay='G-ANNO-DIMS', lfac=1.0, text='<>'):
-    ov = dict(DIM_OVR); ov['dimlfac'] = lfac
+def lin_dim(p1, p2, base, angle=0, lay='G-ANNO-DIMS', lfac=1.0, text='<>', dec=2):
+    ov = dict(DIM_OVR); ov['dimlfac'] = lfac; ov['dimdec'] = dec; ov['dimrnd'] = 0.0005
     dim = msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=angle, text=text,
                              dimstyle='ADC_Diagonal_-_2mm_Arial_Outer_Dim', override=ov,
                              dxfattribs={'layer': lay})
     dim.render()
     return dim.dimension
 
-def text(s, x, y, h=0.1, lay='G-ANNO-TEXT', style='Century Gothic', attach=7, rot=0, width=None):
+def text(s, x, y, h=0.1, lay='G-ANNO-TEXT', style='JA-DETAIL', attach=7, rot=0, width=None):
     m = msp.add_mtext(s, dxfattribs={'layer': lay, 'style': style, 'char_height': h,
                                      'attachment_point': attach, 'rotation': rot})
     m.set_location((x, y))
     if width: m.dxf.width = width
     return m
 
-def leader(pts, s, h=0.08, lay='G-ANNO-TEXT', side='R'):
+def leader(pts, s, h=0.09, lay='G-ANNO-TEXT', side='R'):
     msp.add_lwpolyline(pts[1:], dxfattribs={'layer': lay})
     # arrow head (filled solid) at pts[0] pointing from pts[1]
     a, b = Vec3(*pts[0]), Vec3(*pts[1])
@@ -164,7 +165,7 @@ hang = E['34CC6'].copy(); msp.add_entity(hang); hang.translate(38.51 - 0.30 - 37
 lin_dim((38.21, -108.70), (38.51, -108.70), (gc, -107.98))
 lin_dim((g0, -108.8519), (g1, -108.8519), (gc, -109.05))
 leader([(gc, -108.86), (39.30, -107.62), (39.45, -107.62)],
-       'LINEAR LIGHT GROOVE (PER MEP LIGHTING)\\PHANGERS MAX 0.30 - SEE D-001', 0.06)
+       'LINEAR LIGHT GROOVE (PER MEP LIGHTING)\\PHANGERS MAX 0.30 - SEE D-001', 0.08)
 bubble(39.75, -109.30, 'D-001', 'DWG 2/2')
 cloud(37.70, -109.15, 39.98, -107.85); rev_tag(39.15, -108.00)
 
@@ -182,13 +183,13 @@ for name, poly in toilets.items():
     xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
     cloud(min(xs) - 0.32, min(ys) - 0.32, max(xs) + 0.32, max(ys) + 0.32)
 # leaders
-leader([(32.657, -93.60), (32.20, -93.85), (31.20, -93.85)], 'SHADOW GAP 20mm (TYP.)\\PSEE DET-A, DWG 2/2', 0.07, side='L')
-leader([(32.457, -99.20), (32.10, -99.45), (31.10, -99.45)], 'SHADOW GAP 20mm (TYP.)\\PSEE DET-A, DWG 2/2', 0.07, side='L')
-leader([(40.017, -98.60), (40.55, -98.35), (41.05, -98.35)], 'SHADOW GAP 20mm\\P(TYP.) SEE DET-A', 0.07)
+leader([(32.657, -93.60), (32.20, -93.85), (31.20, -93.85)], 'SHADOW GAP 20mm (TYP.)\\PSEE DET-A, DWG 2/2', 0.09, side='L')
+leader([(32.457, -99.20), (32.10, -99.45), (31.10, -99.45)], 'SHADOW GAP 20mm (TYP.)\\PSEE DET-A, DWG 2/2', 0.09, side='L')
+leader([(40.017, -98.60), (40.55, -98.35), (41.05, -98.35)], 'SHADOW GAP 20mm\\P(TYP.) SEE DET-A', 0.09)
 rev_tag(32.20, -91.90); rev_tag(32.00, -97.60); rev_tag(40.45, -97.60)
 
 # ======================================================== 4. CH1 reference
-leader([(34.62, -103.10), (35.02, -102.86), (35.10, -102.86)], 'SEE D-003', 0.06)
+leader([(34.62, -103.10), (35.02, -102.86), (35.10, -102.86)], 'SEE D-003', 0.09)
 cloud(34.04, -103.57, 35.00, -102.89)
 
 # ======================================================== 5. SCHEDULE / TITLE BLOCK
@@ -218,123 +219,149 @@ for e in list(msp):
             c.dxf.height = c.dxf.height * 0.75
 text('SHEET 02 OF 02', 47.75 + SX, -111.33, 0.06, 'G-ANNO-TTLB', 'Century Gothic_2', attach=6)
 
-# ---------- copy approved GF details into blocks (exploded primitives, same scale)
-def explode(e, depth=0):
-    t = e.dxftype()
-    if t in ('INSERT', 'DIMENSION') and depth < 6:
-        try:
-            for v in e.virtual_entities(): yield from explode(v, depth + 1)
-        except Exception: return
-    else:
-        yield e
-
-def grab(src_msp, x0, y0, x1, y1, name):
-    blk = d.blocks.new(name=name)
-    n = 0
-    for e in src_msp:
-        try: b = bbox.extents([e], fast=True)
-        except Exception: continue
-        if not b.has_data or b.extmin.x < x0 or b.extmax.x > x1 or b.extmin.y < y0 or b.extmax.y > y1: continue
-        for v in explode(e):
-            lay = v.dxf.get('layer', '0')
-            if lay not in d.layers: layer(lay)
-            st = v.dxf.get('style') if v.dxf.hasattr('style') else None
-            if st and st not in d.styles: v.dxf.style = 'Century Gothic'
-            try:
-                blk.add_foreign_entity(v, copy=True); n += 1
-            except Exception:
-                try:
-                    c = v.copy(); blk.add_entity(c); n += 1
-                except Exception as ex: log.append(f'skip {v.dxftype()} in {name}: {ex}')
-    blk.block.dxf.base_point = ((x0 + x1) / 2, (y0 + y1) / 2, 0)
-    log.append(f'block {name}: {n} entities')
-    return blk
-
-grab(gmsp, -199.05, -153.45, -193.30, -148.40, 'D-001_GROOVE_DETAIL_GF-R12')
-grab(gmsp, -102.6, -146.7, -91.4, -137.4, 'DET-A_SHADOW_GAP_GF-R12')
-
-def place(name, cx, cy, s=1.0):
-    blk = d.blocks.get(name)
-    ins = msp.add_blockref(name, (cx, cy), dxfattribs={'layer': 'A-DETL-NEW', 'xscale': s, 'yscale': s})
-    return ins
-
-place('D-001_GROOVE_DETAIL_GF-R12', 53.10, -89.60, 0.90)
-text('D-001  LINEAR / TRACK LIGHT GROOVE - HANGER ARRANGEMENT', 50.80, -92.15, 0.10, 'G-ANNO-SYMB', 'Century Gothic_B', attach=7)
-text('AS APPROVED IN GF R12 - NEAREST HANGER MAX 0.30 FROM GROOVE', 50.80, -92.33, 0.07, 'G-ANNO-TEXT', attach=7)
-place('DET-A_SHADOW_GAP_GF-R12', 61.10, -90.30, 0.80)
-text('DET-A  20mm SHADOW GAP - WALL / CEILING JUNCTION (TYP. TOILETS)', 57.00, -94.10, 0.10, 'G-ANNO-SYMB', 'Century Gothic_B', attach=7)
-text('APPLIES TO TOILET 01, TOILET 02, M. TOILET + ALL PERIMETERS MARKED "SHADOW ANGLE"', 57.00, -94.28, 0.07, 'G-ANNO-TEXT', attach=7)
-
-# ---------- D-002 : CURTAIN BOX DETAIL (scale x5 of true size)
-S = 4.0
-def P(x, y, ox, oy): return (ox + x * S, oy + y * S)
-ox, oy = 51.70, -98.60          # origin = wall inner face / R.C.L
-A = 'A-DETL-NEW'
-def pl(pts, closed=False, lay=A): msp.add_lwpolyline([P(x, y, ox, oy) for x, y in pts], close=closed, dxfattribs={'layer': lay})
-def hatch(pts, pat='ANSI31', sc=0.4):
+# ======================== SHEET 02 DETAILS - native, true dimensions, x5 (= 1:10 when sheet plotted A2 @ 1:50)
+if 'JA-DETAIL' not in d.styles:
+    d.styles.add('JA-DETAIL', font='arial.ttf')
+S = 5.0
+A = 'A-DETL-NEW'; layer(A, 7)
+DET_OVR = dict(DIM_OVR); DET_OVR.update(dimtxt=0.125, dimasz=0.09, dimexe=0.09, dimexo=0.05, dimgap=0.05,
+                                       dimdle=0.09, dimtxsty='JA-DETAIL', dimrnd=0.0005)
+def ddim(p1, p2, base, angle=0, dec=2, txt='<>'):
+    ov = dict(DET_OVR); ov['dimlfac'] = 1 / S; ov['dimdec'] = dec
+    dm = msp.add_linear_dim(base=base, p1=p1, p2=p2, angle=angle, text=txt,
+                            dimstyle='ADC_Diagonal_-_2mm_Arial_Outer_Dim', override=ov,
+                            dxfattribs={'layer': 'G-ANNO-DIMS'})
+    dm.render()
+def P(x, y): return (ox + x * S, oy + y * S)
+def pl(pts, closed=False, lay=A): msp.add_lwpolyline([P(x, y) for x, y in pts], close=closed, dxfattribs={'layer': lay})
+def hatch(pts, pat='ANSI31', sc=0.5):
     h = msp.add_hatch(dxfattribs={'layer': 'S-COL HATCH'}); h.set_pattern_fill(pat, scale=sc)
-    h.paths.add_polyline_path([P(x, y, ox, oy) for x, y in pts], is_closed=True)
-slab_b, slab_t = 0.17, 0.37           # slab soffit 0.17 above R.C.L (as SEC-E1/E2)
+    h.paths.add_polyline_path([P(x, y) for x, y in pts], is_closed=True)
+def key(n, x, y, kx, ky):
+    a = Vec3(*P(x, y)); k = Vec3(*P(kx, ky)); r = 0.11
+    v = (k - a).normalize()
+    msp.add_circle(a, 0.015, dxfattribs={'layer': 'G-ANNO-TEXT'})
+    msp.add_line(a, k - v * r, dxfattribs={'layer': 'G-ANNO-TEXT'})
+    msp.add_circle(k, r, dxfattribs={'layer': 'G-ANNO-TEXT'})
+    text(str(n), k.x, k.y, 0.11, 'G-ANNO-TEXT', 'JA-DETAIL', attach=5)
+def det_title(code, title, sub, legend, x, y):
+    text(f'{code}  {title}', x, y, 0.175, 'G-ANNO-SYMB', 'JA-DETAIL', attach=7)
+    msp.add_line((x, y - 0.05), (x + 5.6, y - 0.05), dxfattribs={'layer': 'G-ANNO-SYMB'})
+    text(sub, x, y - 0.12, 0.10, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1)
+    text('\\P'.join(legend), x, y - 0.36, 0.11, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1, width=6.2)
+def hanger(x, top, bot):
+    pl([(x, top), (x, bot)]); pl([(x - 0.012, bot), (x - 0.012, bot + 0.02), (x + 0.012, bot + 0.02), (x + 0.012, bot)], True)
+def chan(x, y0):   # furring channel section 28x27
+    pl([(x - 0.014, y0), (x - 0.014, y0 + 0.027), (x + 0.014, y0 + 0.027), (x + 0.014, y0)], True)
+slab_b, slab_t = 0.17, 0.37
+t = 0.0125
+SUB = 'SCALE 1:10 (A2) - ALL DIMENSIONS IN METERS'
+
+# ---------- D-001 : LINEAR LIGHT GROOVE
+ox, oy = 53.80, -90.30
+g, hx = 0.045, 0.15
+pl([(-0.55, slab_t), (0.55, slab_t)]); pl([(-0.55, slab_b), (0.55, slab_b)])
+hatch([(-0.55, slab_t), (0.55, slab_t), (0.55, slab_b), (-0.55, slab_b)])
+pl([(-0.55, 0.0), (-g, 0.0), (-g, t), (-0.55, t)]); pl([(g, 0.0), (0.55, 0.0), (0.55, t), (g, t)])
+pl([(-g - 0.035, t), (-g, t), (-g, 0.075), (g, 0.075), (g, t), (g + 0.035, t)])
+pl([(-0.035, 0.008), (0.035, 0.008), (0.035, 0.062), (-0.035, 0.062)], True)
+for x in (-g - 0.045, g + 0.045, -0.45, 0.45): chan(x, t)
+pl([(-0.55, t + 0.027), (0.55, t + 0.027)]); pl([(-0.55, t + 0.065), (0.55, t + 0.065)])
+for x in (-hx, hx): hanger(x, slab_b, t + 0.065)
+for x in (-g - 0.075, g + 0.075): pl([(x, -0.004), (x, t + 0.02)])
+ddim(P(-g, 0.0), P(g, 0.0), P(0, -0.07))
+ddim(P(-hx, slab_t), P(hx, slab_t), P(0, slab_t + 0.07))
+ddim(P(g, 0.145), P(hx, 0.145), P(0, 0.145), dec=3)
+ddim(P(0.55, 0.0), P(0.55, slab_b), P(0.63, 0), angle=90)
+ddim(P(-0.55, 0.0), P(-0.55, t), P(-0.63, 0), angle=90, dec=4)
+ddim(P(-g, 0.0), P(-g, 0.075), P(-0.25, 0), angle=90, dec=3)
+key(1, 0.30, 0.30, 0.30, 0.47); key(2, hx, 0.10, 0.36, 0.10); key(3, 0.40, t + 0.046, 0.46, -0.10)
+key(4, 0.30, 0.006, 0.28, -0.10); key(5, g, 0.04, 0.13, -0.10); key(6, -0.02, 0.035, -0.12, -0.10)
+key(7, -g - 0.045, t + 0.013, -0.38, -0.10)
+text('R.C.L +2.90', *P(0.58, -0.03), 0.10, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1)
+det_title('D-001', 'LINEAR LIGHT GROOVE - HANGER ARRANGEMENT', SUB + ' - NEAREST HANGER MAX 0.30 (AS GF R12)',
+          ['1. RC SLAB', '2. M6 THREADED ROD HANGER + CLAMP', '3. MAIN CHANNEL + FURRING CHANNEL @ 0.60 c/c',
+           '4. 12.5mm GYPSUM BOARD (C-02) + PAINT', '5. ALUMINIUM PLASTER-IN (TRIMLESS) PROFILE',
+           '6. LINEAR LED FIXTURE - AS APPROVED ELE R01 / DATASHEET', '7. TRIMMER FURRING CHANNEL EACH SIDE OF GROOVE'],
+          50.90, -92.00)
+
+# ---------- DET-A : 20mm SHADOW GAP
+ox, oy = 59.90, -90.30
+pl([(-0.25, slab_t), (0.45, slab_t)]); pl([(0.0, slab_b), (0.45, slab_b)])
+hatch([(-0.25, slab_t), (0.45, slab_t), (0.45, slab_b), (-0.25, slab_b)])
+pl([(-0.20, slab_b), (-0.20, -0.25)]); pl([(0.0, slab_b), (0.0, -0.25)])
+hatch([(-0.20, slab_b), (0.0, slab_b), (0.0, -0.25), (-0.20, -0.25)], pat='AR-CONC', sc=0.02)
+pl([(0.0, 0.045), (0.0, 0.0), (0.02, 0.0)])                                   # galv. shadow bead
+pl([(0.02, 0.0), (0.45, 0.0), (0.45, t), (0.02, t), (0.02, 0.0)])           # board
+pl([(0.0, t + 0.04), (0.03, t + 0.04), (0.03, t), (0.0, t)])                 # wall channel
+for x in (0.15, 0.45): chan(x, t)
+pl([(0.0, t + 0.027), (0.45, t + 0.027)]); pl([(0.0, t + 0.065), (0.45, t + 0.065)])
+hanger(0.30, slab_b, t + 0.065)
+pl([(-0.04, t + 0.02), (0.03, t + 0.02)])                                     # screw & plug
+ddim(P(0.0, 0.0), P(0.02, 0.0), P(0, -0.07), dec=3)
+ddim(P(0.0, slab_b), P(0.30, slab_b), P(0, slab_t + 0.07), txt='<> MAX')
+ddim(P(0.45, 0.0), P(0.45, t), P(0.52, 0), angle=90, dec=4)
+ddim(P(0.45, 0.0), P(0.45, slab_b), P(0.62, 0), angle=90)
+key(1, 0.38, 0.30, 0.40, 0.47); key(2, -0.10, -0.10, -0.38, -0.10); key(3, 0.30, 0.12, 0.42, 0.12)
+key(4, 0.015, t + 0.035, -0.38, 0.13); key(5, 0.005, 0.02, -0.38, 0.02); key(6, 0.25, 0.006, 0.30, -0.14)
+key(7, 0.03, 0.006, 0.14, -0.14)
+det_title('DET-A', 'SHADOW GAP 20mm - WALL / CEILING', SUB + ' - TYP. ALL TOILETS & PERIMETERS',
+          ['1. RC SLAB', '2. MASONRY WALL + PLASTER + PAINT', '3. M6 THREADED ROD HANGER (MAX 0.30 FROM WALL)',
+           '4. GALV. WALL CHANNEL FIXED WITH SCREW & WALL PLUG @ 0.40', '5. 1mm GALV. PRE-FORMED SHADOW BEAD (20mm GAP)',
+           '6. 12.5mm MR GYPSUM BOARD (C-02) + PAINT', '7. JOINT TAPE & COMPOUND'],
+          58.50, -92.00)
+
+# ---------- D-002 : CURTAIN BOX
+ox, oy = 51.90, -97.45
 wall_o = -0.20
-pl([(wall_o, slab_t), (0.95, slab_t), (0.95, slab_b), (0.0, slab_b)], False)
+pl([(wall_o, slab_t), (0.95, slab_t), (0.95, slab_b), (0.0, slab_b)])
 hatch([(wall_o, slab_t), (0.95, slab_t), (0.95, slab_b), (wall_o, slab_b)])
 pl([(wall_o, slab_b), (wall_o, -0.55)]); pl([(0.0, slab_b), (0.0, -0.08)])
-hatch([(wall_o, slab_b), (0.0, slab_b), (0.0, -0.08), (wall_o, -0.08)])
-pl([(wall_o, -0.08), (0.0, -0.08)])            # window head
-pl([(-0.12, -0.08), (-0.12, -0.55)]); pl([(-0.08, -0.08), (-0.08, -0.55)])   # window frame
-# ceiling board 12.5mm + curtain box (0.25 extension)
-t = 0.0125
+hatch([(wall_o, slab_b), (0.0, slab_b), (0.0, -0.08), (wall_o, -0.08)], pat='AR-CONC', sc=0.02)
+pl([(wall_o, -0.08), (0.0, -0.08)])
+pl([(-0.12, -0.08), (-0.12, -0.55)]); pl([(-0.08, -0.08), (-0.08, -0.55)])
 pl([(0.25, slab_b), (0.25, 0.0), (0.95, 0.0)]); pl([(0.25 + t, slab_b), (0.25 + t, t), (0.95, t)])
-pl([(0.0, 0.0), (0.25, 0.0)])  # open pocket line (dashed visual)
-for x in (0.55, 0.85):   # hangers
-    pl([(x, slab_b), (x, t + 0.027)]); pl([(x - 0.014, t), (x - 0.014, t + 0.027), (x + 0.014, t + 0.027), (x + 0.014, t)])
-pl([(0.25 + t, 0.08), (0.25 + t + 0.03, 0.08)])  # stud anchor angle
-# double curtain track
+for x in (0.55, 0.85): hanger(x, slab_b, t + 0.027); chan(x, t)
+pl([(0.25 + t, 0.08), (0.25 + t + 0.03, 0.08)])
 for x in (0.07, 0.17):
     pl([(x - 0.015, slab_b), (x - 0.015, slab_b - 0.025), (x + 0.015, slab_b - 0.025), (x + 0.015, slab_b)], True)
     pl([(x, slab_b - 0.025), (x, -0.45)])
-lin_dim(P(0.0, slab_b, ox, oy), P(0.25, slab_b, ox, oy), (ox + 0.6, oy + (slab_t + 0.12) * S), lfac=1 / S)
-lin_dim(P(0.95, 0.0, ox, oy), P(0.95, slab_b, ox, oy), (ox + 1.05 * S, oy), angle=90, lfac=1 / S)
-lin_dim(P(0.25, 0.0, ox, oy), P(0.25 + t, 0.0, ox, oy), (ox + 0.6, oy - 0.25), lfac=1 / S, text='12.5mm')
-def lab(x, y, tx, ty, s, side='R'):
-    leader([P(x, y, ox, oy), P(tx, ty, ox, oy), P(tx + (0.12 if side == 'R' else -0.12), ty, ox, oy)], s, 0.065, side=side)
-lab(0.55, 0.27, 0.70, 0.50, 'RC SLAB')
-lab(0.55, 0.10, 1.05, 0.10, 'M6 THREADED ROD HANGER\\P+ CEILING METAL CHANNEL')
-lab(0.60, 0.006, 1.05, -0.14, '12.5mm GYPSUM BOARD (C-02)\\P+ PLASTIC PAINT')
-lab(0.25, -0.06 + 0.06, 0.45, -0.30, 'CURTAIN BOX FACE 12.5mm BOARD\\PON GALV. STUD & ANGLE')
-lab(0.12, -0.30, 0.45, -0.50, 'DOUBLE CURTAIN TRACK\\PFIXED TO SLAB SOFFIT')
-lab(-0.10, -0.45, 0.45, -0.68, 'WINDOW')
-text('R.C.L +2.90', ox + 0.80 * S, oy - 0.10, 0.075, 'G-ANNO-TEXT', attach=1)
-text('D-002  CURTAIN BOX DETAIL - EXTENSION 0.25 (TYP.)', 50.80, -102.25, 0.10, 'G-ANNO-SYMB', 'Century Gothic_B', attach=7)
-text('APPLIES TO BEDROOM 01, 02, 03, MASTER BEDROOM & LOBBY GLAZING', 50.80, -102.43, 0.07, 'G-ANNO-TEXT', attach=7)
+ddim(P(0.0, slab_b), P(0.25, slab_b), P(0, slab_t + 0.07))
+ddim(P(0.95, 0.0), P(0.95, slab_b), P(1.03, 0), angle=90)
+ddim(P(0.25, -0.02), P(0.25 + t, -0.02), P(0, -0.10), dec=4)
+key(1, 0.60, 0.30, 0.60, 0.47); key(2, 0.85, 0.10, 0.85, 0.22 + 0.25); key(3, 0.70, 0.006, 0.70, -0.14)
+key(4, 0.25 + t, 0.10, 0.42, 0.10); key(5, 0.12, -0.30, 0.38, -0.30); key(6, -0.10, -0.45, 0.10, -0.62)
+text('R.C.L +2.90', *P(0.78, -0.03), 0.10, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1)
+det_title('D-002', 'CURTAIN BOX - EXTENSION 0.25 (TYP.)', SUB + ' - BED 01/02/03, MASTER BED & LOBBY',
+          ['1. RC SLAB', '2. M6 HANGER + MAIN / FURRING CHANNEL', '3. 12.5mm GYPSUM BOARD (C-02) + PAINT',
+           '4. CURTAIN BOX FACE: 12.5mm BOARD ON GALV. STUD & ANGLE', '5. DOUBLE CURTAIN TRACK FIXED TO SLAB SOFFIT',
+           '6. WINDOW / GLAZING (BY OTHERS)'],
+          50.90, -101.50)
 
-# ---------- D-003 : CH1 CHANDELIER SUPPORT DETAIL (scale x5)
-ox, oy = 61.50, -98.60
-pl([(-0.75, slab_t), (0.75, slab_t)]); pl([(-0.75, slab_b), (0.75, slab_b)])
-hatch([(-0.75, slab_t), (0.75, slab_t), (0.75, slab_b), (-0.75, slab_b)])
-pl([(-0.75, 0.0), (-0.06, 0.0), (-0.06, t), (-0.75, t)]); pl([(0.06, 0.0), (0.75, 0.0), (0.75, t), (0.06, t)])
-for x in (-0.20, 0.20):   # hangers @ 0.40 c/c around opening (max 0.30 from centre)
-    pl([(x, slab_b), (x, t + 0.027)]); pl([(x - 0.014, t), (x - 0.014, t + 0.027), (x + 0.014, t + 0.027), (x + 0.014, t)])
-for x in (-0.10, 0.10):   # trimmer furring channels each side of opening
-    pl([(x - 0.014, t), (x - 0.014, t + 0.027), (x + 0.014, t + 0.027), (x + 0.014, t)], True)
-pl([(0.0, slab_b), (0.0, -0.09)])                 # independent rod / hook to slab
-pl([(-0.015, slab_b), (-0.015, slab_b + 0.06), (0.015, slab_b + 0.06), (0.015, slab_b)])  # anchor
-pl([(-0.09, 0.0), (0.09, 0.0), (0.07, -0.05), (-0.07, -0.05)], True)   # canopy
-pl([(0.0, -0.05), (0.0, -0.20)])                   # chain/stem
-pl([(-0.30, -0.20), (0.30, -0.20), (0.22, -0.38), (-0.22, -0.38)], True)  # chandelier body (indicative)
-lin_dim(P(-0.20, slab_b, ox, oy), P(0.20, slab_b, ox, oy), (ox, oy + (slab_t + 0.10) * S), lfac=1 / S)
-lin_dim(P(0.0, 0.0, ox, oy), P(0.20, 0.0, ox, oy), (ox, oy - 0.20), lfac=1 / S)
-lin_dim(P(0.75, 0.0, ox, oy), P(0.75, slab_b, ox, oy), (ox + 0.85 * S, oy), angle=90, lfac=1 / S)
-lab(0.0, slab_b + 0.03, 0.30, 0.50, 'M10 EXPANSION ANCHOR TO SLAB\\PINDEPENDENT SUPPORT FOR CH1')
-lab(0.0, -0.07, -0.45, -0.25, 'THREADED ROD / HOOK - CH1 LOAD\\PNOT CARRIED BY GYPSUM', side='L')
-lab(0.10, t + 0.015, 0.45, -0.08, 'ADDITIONAL TRIMMER CHANNEL\\PEACH SIDE OF OPENING')
-lab(-0.20, 0.10, -0.55, 0.10, 'M6 HANGER', side='L')
-lab(-0.08, -0.025, -0.45, -0.08, 'CANOPY', side='L')
-lab(0.25, -0.29, 0.45, -0.35, 'CH1 - SIZE / WEIGHT AS PER\\PAPPROVED LIGHTING SUBMITTAL')
-text('R.C.L +2.90 (MASTER BEDROOM)', ox + 0.40 * S, oy + 0.03, 0.065, 'G-ANNO-TEXT', attach=7)
-text('D-003  CH1 CHANDELIER SUPPORT DETAIL', 58.00, -102.25, 0.10, 'G-ANNO-SYMB', 'Century Gothic_B', attach=7)
-text('LOCATION: MASTER BEDROOM - SEE PLAN DWG 1/2', 58.00, -102.43, 0.07, 'G-ANNO-TEXT', attach=7)
-
+# ---------- D-003 : CH1 SUPPORT
+ox, oy = 61.00, -97.35
+pl([(-0.50, slab_t), (0.50, slab_t)]); pl([(-0.50, slab_b), (0.50, slab_b)])
+hatch([(-0.50, slab_t), (0.50, slab_t), (0.50, slab_b), (-0.50, slab_b)])
+pl([(-0.50, 0.0), (-0.06, 0.0), (-0.06, t), (-0.50, t)]); pl([(0.06, 0.0), (0.50, 0.0), (0.50, t), (0.06, t)])
+for x in (-0.20, 0.20): hanger(x, slab_b, t + 0.027); chan(x, t)
+for x in (-0.10, 0.10): chan(x, t)
+pl([(0.0, slab_b), (0.0, -0.09)])
+pl([(-0.015, slab_b), (-0.015, slab_b + 0.06), (0.015, slab_b + 0.06), (0.015, slab_b)])
+pl([(-0.09, 0.0), (0.09, 0.0), (0.07, -0.05), (-0.07, -0.05)], True)
+pl([(0.0, -0.05), (0.0, -0.20)])
+pl([(-0.30, -0.20), (0.30, -0.20), (0.22, -0.38), (-0.22, -0.38)], True)
+ddim(P(-0.20, slab_t), P(0.20, slab_t), P(0, slab_t + 0.07))
+ddim(P(0.0, 0.0), P(0.20, 0.0), P(0, -0.13))
+ddim(P(0.50, 0.0), P(0.50, slab_b), P(0.58, 0), angle=90)
+key(1, -0.35, 0.30, -0.35, 0.47); key(2, 0.0, slab_b + 0.04, 0.28, 0.47); key(3, 0.0, -0.10, -0.22, -0.17)
+key(4, 0.10, t + 0.013, 0.30, 0.10); key(5, -0.20, 0.10, -0.40, 0.10); key(6, -0.05, -0.025, -0.25, -0.01)
+key(7, 0.22, -0.29, 0.40, -0.29); key(8, -0.35, 0.006, -0.42, -0.08)
+text('R.C.L +2.90', *P(0.28, -0.02), 0.10, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1)
+det_title('D-003', 'CH1 CHANDELIER SUPPORT', SUB + ' - MASTER BEDROOM',
+          ['1. RC SLAB', '2. M10 EXPANSION ANCHOR - INDEPENDENT SUPPORT FOR CH1', '3. THREADED ROD / HOOK - CH1 LOAD NOT ON GYPSUM',
+           '4. TRIMMER CHANNEL EACH SIDE OF OPENING', '5. M6 HANGER 0.20 FROM OPENING CENTRE', '6. CANOPY',
+           '7. CH1 - SIZE / WEIGHT AS PER APPROVED LIGHTING SUBMITTAL', '8. 12.5mm GYPSUM BOARD (C-02)'],
+          58.50, -101.50)
 
 # ---------- COORDINATION WITH APPROVED ELECTRICAL R-SH-JA-ELE-0001-R01 (lighting FF)
 SPOT_MOVES = {'31B84': (35.608, -97.167), '31B93': (35.608, -95.397), '31D28': (35.608, -93.627),
@@ -371,10 +398,6 @@ for h, dy in (('312E8', -0.123), ('45444', +0.089)):
     log.append(f'TRACK {h} dy {dy:+.3f}')
 cloud(36.90, -97.22, 37.18, -95.38)
 rev_tag(35.95, -93.40); rev_tag(33.10, -95.85); rev_tag(37.30, -95.30)
-# dims exploded from GF lost their override: restore 0.10 text height in D-001
-for t in d.blocks.get('D-001_GROOVE_DETAIL_GF-R12').query('MTEXT'):
-    if t.dxf.char_height > 0.5 and t.plain_text().strip() in ('0.30', '0.13'):
-        t.dxf.char_height = 0.10; log.append(f'D-001 text {t.plain_text()} -> 0.10')
 # ---------- GENERAL NOTES
 notes = ('GENERAL NOTES:\\P'
          '1. ALL DIMENSIONS ARE IN METERS UNLESS OTHERWISE NOTED. LEVELS ARE FROM F.F.L.\\P'
@@ -385,11 +408,25 @@ notes = ('GENERAL NOTES:\\P'
          '6. LIGHT FIXTURES, GRILLES, ACCESS PANELS & SPRINKLERS LOCATIONS TO BE COORDINATED WITH APPROVED MEP DRAWINGS.\\P'
          '7. ANY VARIATION FROM TENDER DRAWINGS IS SUBJECT TO CLIENT APPROVAL.\\P'
          '8. FINAL APPROVAL AFTER MOCK-UP.')
-text(notes, 50.80, -103.30, 0.085, 'G-ANNO-TEXT', attach=1, width=14.0)
+text(notes, 50.90, -104.60, 0.125, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1, width=14.5)
 # revision note (sheet 1 & 2)
 for sx in (0, SX):
     text('REV 08 - 13 DEC 2026: CURTAIN BOX 0.25, SEC-E2 GROOVE, SHADOW GAP IN TOILETS, CH1 DETAIL, BOARD 12.5mm, LIGHTS PER ELE R01',
-         43.92 + sx, -102.95, 0.05, 'G-ANNO-TTLB', 'Century Gothic_2', attach=7, width=3.9)
+         43.92 + sx, -102.95, 0.07, 'G-ANNO-TTLB', 'Century Gothic_2', attach=7, width=3.9)
+
+# ======================== PAPER SPACE (MVSETUP equivalent): A2 portrait, 1:50, monochrome, viewport locked
+FY = (-113.94 + -85.79) / 2
+for lname, cx in (('SH-01 FF CEILING PLAN', (27.93 + 47.95) / 2), ('SH-02 SECTIONS & DETAILS', (27.93 + 47.95) / 2 + SX)):
+    if lname in d.layouts: d.layouts.delete(lname)
+    L = d.layouts.new(lname)
+    L.page_setup(size=(420, 594), margins=(0, 0, 0, 0), units='mm', offset=(0, 0), rotation=0, scale=1,
+                 name='ISO_full_bleed_A2_(420.00_x_594.00_MM)', device='DWG To PDF.pc3')
+    L.dxf_layout.dxf.current_style_sheet = 'monochrome.ctb'
+    vp = L.add_viewport(center=(210, 297), size=(420, 594), view_center_point=(cx, FY), view_height=594 / 1000 * 50,
+                        dxfattribs={'layer': 'G-ANNO-VPRT'})
+    vp.dxf.flags = vp.dxf.flags | 16384          # display locked
+    layer('G-ANNO-VPRT', 8); d.layers.get('G-ANNO-VPRT').dxf.plot = 0
+    log.append(f'layout {lname}: A2 1:50')
 
 d.saveas(OUT)
 open('rev08_log.txt', 'w').write('\n'.join(log))
