@@ -46,3 +46,20 @@
 5. **Ceiling Schedule** مكتوب فيه 12mm → يتعدل لـ **12.5mm** عشان يطابق GF المعتمد.
 6. **رقم المخطط في الخرطوشة** (ARCH-0007-R07) مش مطابق لرقمه في التقديم (ARC-0007-07) → يتوحد.
 7. الأماكن المتعلم عليها بالأزرق: الإضاءة عند Bedroom 02 والـ Master Bedroom، الـ Lobby، والـ A.C/الإضاءة في SEC-E2 → تتراجع مع MEP.
+
+## FF Rev08 - MEP / Tender coordination check (13 Dec 2026)
+
+Sources: TYPE A.dwg (design set, sheet A18 CEILING PLANS), ELECTRICAL_SHOP_DRAWING_TYPE_A (R-SH-JA-ELE-0001-R01, lighting FF), SH-TYPE-A-MECH water supply (FF).
+
+| # | Item | Ceiling R08 | MEP / Tender | Action |
+|---|------|-------------|--------------|--------|
+| 1 | Spots (F9 / F9E) | 34 + 7 | 35 + 8 (lighting FF) | 37 of 41 points match within 50 mm |
+| 2 | Lobby spots on grid line x=35.69 (4 nos) | 35.688 | 35.608 (80 mm shift) | Confirm which governs: ceiling R08 or ELE R01 |
+| 3 | Lobby spot near stair | (33.46,-96.05) | (33.31,-96.14) | 170 mm shift - confirm |
+| 4 | Track light (2 nos) | x 37.041 | x 37.128, y offset 100-135 mm | Align after ELE approval; dimension required (GF R11/R12 comment) |
+| 5 | CH1 | (34.437,-103.217) | Same position | OK - 50 W, 230 V per legend; weight still from lighting submittal |
+| 6 | Linear light lobby | Plan dims text ".025" (actual 0.086) | ELE legend: recessed fixture 9 x 250 cm, 7 W; tender shows a long linear strip in lobby | Correct dims to 0.09 once fixture datasheet received |
+| 7 | Water heaters EHS 100 / EHS 50 | Toilet 01 / Toilet 02, access panel 60x60 each | Heaters shown in same toilets | OK; M. Toilet has no heater in either drawing |
+| 8 | Ceiling type tags | All rooms C02 | Tender A18: dry rooms C01, toilets C02 | GF R12 (approved B) also uses C02 everywhere - keep consistent unless client decides C01 for dry rooms (cost item) |
+| 9 | Ceiling levels | +2.90 rooms / +2.50 toilets | Tender same | OK |
+| 10 | HVAC FF | - | High-wall split units only | No ceiling grilles required |
