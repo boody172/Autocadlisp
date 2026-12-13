@@ -335,6 +335,42 @@ text('R.C.L +2.90 (MASTER BEDROOM)', ox + 0.40 * S, oy + 0.03, 0.065, 'G-ANNO-TE
 text('D-003  CH1 CHANDELIER SUPPORT DETAIL', 58.00, -102.25, 0.10, 'G-ANNO-SYMB', 'Century Gothic_B', attach=7)
 text('LOCATION: MASTER BEDROOM - SEE PLAN DWG 1/2', 58.00, -102.43, 0.07, 'G-ANNO-TEXT', attach=7)
 
+
+# ---------- COORDINATION WITH APPROVED ELECTRICAL R-SH-JA-ELE-0001-R01 (lighting FF)
+SPOT_MOVES = {'31B84': (35.608, -97.167), '31B93': (35.608, -95.397), '31D28': (35.608, -93.627),
+              '31D37': (35.608, -98.936), '31D19': (33.313, -96.137)}
+dims = [x for x in msp.query('DIMENSION') if 27.9 < x.dxf.defpoint.x < 47.9 and -113.9 < x.dxf.defpoint.y < -85.8]
+for h, (nx, ny) in SPOT_MOVES.items():
+    sp = E[h]; ox, oy = sp.dxf.insert.x, sp.dxf.insert.y
+    sp.dxf.insert = Vec3(nx, ny, 0); log.append(f'SPOT {h} ({ox:.3f},{oy:.3f}) -> ({nx:.3f},{ny:.3f})')
+    for twin in msp.query('INSERT[layer=="E-LITE-EQPM"]'):
+        if twin.dxf.name.startswith('ADC_Spot'):
+            bb = ezdxf.bbox.extents([twin], fast=True); cc = bb.center
+            if abs(cc.x - ox) < 0.01 and abs(cc.y - oy) < 0.01:
+                twin.translate(nx - ox, ny - oy, 0)  # OCS-safe
+                log.append(f'  twin {twin.dxf.handle} moved')
+    for dm in dims:
+        ang = round(dm.dxf.get('angle', 0)) % 180
+        upd = {}
+        for a in ('defpoint2', 'defpoint3'):
+            q = dm.dxf.get(a)
+            if ang == 0 and abs(q.x - ox) < 0.005 and abs(q.y - oy) < 0.3: upd[a] = (nx, None)
+            if ang == 90 and abs(q.y - oy) < 0.005 and abs(q.x - ox) < 0.3: upd[a] = (None, ny)
+        if upd:
+            tm = dm.dxf.get('text_midpoint')
+            for a, (vx, vy) in upd.items():
+                q = dm.dxf.get(a); dm.dxf.set(a, Vec3(vx if vx is not None else q.x, vy if vy is not None else q.y, 0))
+            ov = dm.override()
+            for k, v in DIM_OVR.items(): ov[k] = v
+            if tm is not None and dm.dxf.handle != '45F4E': ov.user_location_override(tm)
+            ov.render(); log.append(f'DIM {dm.dxf.handle} = {dm.get_measurement():.3f} (text kept)')
+    cloud(nx - 0.16, ny - 0.16, nx + 0.16, ny + 0.16)
+# track light heads: slide along the rail to ELE R01 positions (rail line unchanged)
+for h, dy in (('312E8', -0.123), ('45444', +0.089)):
+    t = E[h]; t.dxf.insert = Vec3(t.dxf.insert.x, t.dxf.insert.y + dy, 0)
+    log.append(f'TRACK {h} dy {dy:+.3f}')
+cloud(36.90, -97.22, 37.18, -95.38)
+rev_tag(35.95, -93.40); rev_tag(33.10, -95.85); rev_tag(37.30, -95.30)
 # ---------- GENERAL NOTES
 notes = ('GENERAL NOTES:\\P'
          '1. ALL DIMENSIONS ARE IN METERS UNLESS OTHERWISE NOTED. LEVELS ARE FROM F.F.L.\\P'
@@ -348,7 +384,7 @@ notes = ('GENERAL NOTES:\\P'
 text(notes, 50.80, -103.30, 0.085, 'G-ANNO-TEXT', attach=1, width=14.0)
 # revision note (sheet 1 & 2)
 for sx in (0, SX):
-    text('REV 08 - 13 DEC 2026: CURTAIN BOX 0.25, SEC-E2 GROOVE, SHADOW GAP IN TOILETS, CH1 DETAIL, BOARD 12.5mm',
+    text('REV 08 - 13 DEC 2026: CURTAIN BOX 0.25, SEC-E2 GROOVE, SHADOW GAP IN TOILETS, CH1 DETAIL, BOARD 12.5mm, LIGHTS PER ELE R01',
          43.92 + sx, -102.95, 0.05, 'G-ANNO-TTLB', 'Century Gothic_2', attach=7, width=3.9)
 
 d.saveas(OUT)

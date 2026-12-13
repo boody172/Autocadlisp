@@ -63,3 +63,9 @@ Sources: TYPE A.dwg (design set, sheet A18 CEILING PLANS), ELECTRICAL_SHOP_DRAWI
 | 8 | Ceiling type tags | All rooms C02 | Tender A18: dry rooms C01, toilets C02 | GF R12 (approved B) also uses C02 everywhere - keep consistent unless client decides C01 for dry rooms (cost item) |
 | 9 | Ceiling levels | +2.90 rooms / +2.50 toilets | Tender same | OK |
 | 10 | HVAC FF | - | High-wall split units only | No ceiling grilles required |
+
+### Decisions (13 Dec 2026)
+- ELE R01 lighting is APPROVED -> ceiling follows it: 4 lobby spots moved 80 mm west, stair-lobby spot moved to (33.313,-96.137), track heads slid along rail to ELE positions (rail unchanged). Dims regenerated, clouded, Rev 8.
+- Linear-light ".025" dim: leave as is until fixture datasheet.
+- Ceiling type: keep C02 in all rooms (consistent with approved GF R12).
+- Procurement: materials approved. QTO not required now. Work villa by villa - finish Type A first.
