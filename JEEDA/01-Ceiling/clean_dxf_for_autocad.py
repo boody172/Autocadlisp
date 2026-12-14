@@ -47,5 +47,8 @@ for l in d.layers:
     if l.is_locked(): l.unlock()
 print('dangling reactors removed', nre)
 a = d.audit()
+
 d.saveas(sys.argv[2])
+import subprocess, os
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fix_handseed.py'), sys.argv[2]], check=True)
 print('removed', dict(removed), '| audit errors', len(a.errors), 'fixes', len(a.fixes))
