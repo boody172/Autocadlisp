@@ -46,6 +46,12 @@ for e in list(db.values()):
 for l in d.layers:
     if l.is_locked(): l.unlock()
 print('dangling reactors removed', nre)
+# draw order: every DIMENSION on top (sort keys above all handles); fresh SORTENTSTABLE written by ezdxf
+_msp = d.modelspace()
+_top = max(int(h, 16) for h in d.entitydb.keys() if all(c in '0123456789ABCDEFabcdef' for c in h))
+_dims = [e.dxf.handle for e in _msp if e.dxftype() == 'DIMENSION']
+_msp.set_redraw_order({h: '%X' % (_top + 0x100 + i) for i, h in enumerate(_dims)})
+print('draw order: dims on top', len(_dims))
 a = d.audit()
 
 d.saveas(sys.argv[2])
