@@ -170,24 +170,7 @@ leader([(gc, -108.86), (39.30, -107.62), (39.45, -107.62)],
 bubble(39.75, -109.30, 'D-01', '1:20')
 cloud(37.70, -109.15, 39.98, -107.85); rev_tag(39.15, -108.00)
 
-# ======================================================== 3. SHADOW GAP 20mm IN TOILETS
-SG = 0.02
-toilets = {
-    'TOILET 02': [(32.637, -94.148), (34.987, -94.148), (34.987, -92.298), (32.637, -92.298)],
-    'M. TOILET': [(32.437, -99.718), (34.937, -99.718), (34.937, -97.993), (33.337, -97.993), (33.337, -98.263), (32.437, -98.263)],
-    'TOILET 01': [(37.737, -99.693), (40.037, -99.693), (40.037, -97.993), (37.737, -97.993)],
-}
-from ezdxf.math import offset_vertices_2d
-for name, poly in toilets.items():
-    inner = list(offset_vertices_2d(poly, offset=SG, closed=True))
-    msp.add_lwpolyline(inner, close=True, dxfattribs={'layer': 'A-CLNG-SHDW'})
-    xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
-    cloud(min(xs) - 0.32, min(ys) - 0.32, max(xs) + 0.32, max(ys) + 0.32)
-# leaders
-leader([(32.657, -93.60), (32.20, -93.85), (31.20, -93.85)], 'SHADOW GAP 0.02 (TYP.)\\PSEE D-02', 0.09, side='L')
-leader([(32.457, -99.20), (32.10, -99.45), (31.10, -99.45)], 'SHADOW GAP 0.02 (TYP.)\\PSEE D-02', 0.09, side='L')
-leader([(40.017, -98.60), (40.55, -98.35), (41.05, -98.35)], 'SHADOW GAP 0.02\\P(TYP.) SEE D-02', 0.09)
-rev_tag(32.20, -91.90); rev_tag(32.00, -97.60); rev_tag(40.45, -97.60)
+# 3. (removed per consultant meeting 14-12-2026: no shadow gap in toilets)
 
 # ======================================================== 4. CH1 reference
 leader([(34.62, -103.10), (35.02, -102.86), (35.10, -102.86)], 'SEE D-03', 0.09)
@@ -201,7 +184,7 @@ for _h in ('3513D', '35143'):
 E['3513D'].dxf.insert = (37.42, -99.41); E['35143'].dxf.insert = (35.305, -94.46)
 cloud(45.95, -93.75, 47.75, -93.25); rev_tag(47.85, -93.20)
 E['3051C'].text = E['3051C'].text.replace('R07', 'R08')
-E['B2940'].text = '13  DEC, 2026'
+E['B2940'].text = '14  DEC, 2026'
 text('SHEET 01 OF 02', 47.75, -111.33, 0.06, 'G-ANNO-TTLB', 'Century Gothic_2', attach=6)
 
 # ======================== TYPICAL DETAILS ON SHEET 01 (title-column free panel) - drawn x3.5 = 1:20 on A3 @ 1:70
@@ -239,30 +222,32 @@ text('TYPICAL DETAILS - SCALE 1:20 (METERS)', 43.98, -94.40, 0.10, 'G-ANNO-SYMB'
 for yy in (-96.86, -99.22):
     msp.add_line((43.92, yy), (47.88, yy), dxfattribs={'layer': 'G-ANNO-SYMB'})
 
-# ---------- D-01 : LINEAR LIGHT GROOVE (SEC-E2 / lobby)
+# ---------- D-01 : LED STRIP INSTALLATION (worker steps 1-7, top to bottom = order of work)
 ox, oy = 45.05, -96.10
 g, X = 0.045, 0.22
 pl([(-X, st), (X, st), (X, sb), (-X, sb)], True); hatch([(-X, st), (X, st), (X, sb), (-X, sb)])
-pl([(-X, 0.0), (-g, 0.0), (-g, t), (-X, t)]); pl([(g, 0.0), (X, 0.0), (X, t), (g, t)])
-pl([(-g - 0.03, t), (-g, t), (-g, 0.075), (g, 0.075), (g, t), (g + 0.03, t)])
-pl([(-0.03, 0.01), (0.03, 0.01), (0.03, 0.05), (-0.03, 0.05)], True)
+pl([(-X, 0.0), (-g, 0.0), (-g, t), (-X, t)]); pl([(g, 0.0), (X, 0.0), (X, t), (g, t)])        # boards
+pl([(-g - 0.03, t), (-g, t), (-g, 0.075), (g, 0.075), (g, t), (g + 0.03, t)])                   # alu profile
+pl([(-0.03, 0.062), (0.03, 0.062), (0.03, 0.072), (-0.03, 0.072)], True)                        # LED strip
+pl([(-g + 0.004, 0.0), (g - 0.004, 0.0), (g - 0.004, 0.006), (-g + 0.004, 0.006)], True)        # diffuser
+pl([(-g - 0.06, -0.003), (-g, -0.003)]); pl([(g, -0.003), (g + 0.06, -0.003)])                  # tape + plaster
 for x in (-g - 0.045, g + 0.045): chan(x, t)
 pl([(-X, t + 0.027), (-g - 0.059, t + 0.027)]); pl([(g + 0.059, t + 0.027), (X, t + 0.027)])
 pl([(-X, 0.10), (X, 0.10)])
 for x in (-0.15, 0.15): hanger(x, sb, 0.10)
 ddim(P(-g, 0.0), P(g, 0.0), P(0, -0.05))
-ddim(P(g, 0.135), P(0.15, 0.135), P(0, 0.135), dec=3)
 ddim(P(-g, 0.0), P(-g, 0.075), P(-0.25, 0), angle=90, dec=3)
-ddim(P(-X, 0.0), P(-X, sb), P(-0.29, 0), angle=90)
-lab(0.18, 0.25, -95.16, 'RC SLAB')
-lab(0.15, 0.13, -95.33, 'M6 HANGER (MAX 0.30)')
-lab(0.19, 0.10, -95.50, 'MAIN + FURRING CHANNEL')
-lab(g, 0.06, -95.67, 'PLASTER-IN PROFILE')
-lab(0.0, 0.03, -95.84, 'LED STRIP - AS ELE R01')
-lab(0.19, 0.006, -96.01, 'GYPSUM BOARD 0.0125')
-dtitle('D-01', 'LINEAR LIGHT GROOVE (SEC-E2)', -96.42)
+lab(0.15, 0.13, -95.00, '1. M6 HANGER - MAX 0.30')
+lab(0.19, 0.10, -95.17, '2. MAIN + FURRING CHANNEL')
+lab(g, 0.05, -95.34, '3. ALU. LED PROFILE')
+lab(0.19, 0.006, -95.51, '4. GYPSUM BOARD 0.0125')
+lab(g + 0.04, -0.003, -95.68, '5. TAPE + PLASTER JOINT')
+lab(0.0, 0.067, -95.85, '6. STICK LED STRIP INSIDE')
+lab(-0.02, 0.003, -96.02, '7. CLIP DIFFUSER COVER')
+text('8. DRIVER: SEE ELE R01', LX, -96.19, 0.09, 'G-ANNO-TEXT', 'JA-DETAIL', attach=4)
+dtitle('D-01', 'LED STRIP INSTALLATION (SEC-E2)', -96.42)
 
-# ---------- D-02 : SHADOW GAP 0.02 (all rooms & toilets)
+# ---------- D-02 : SHADOW GAP 0.02 (rooms only - removed from toilets 14-12-2026)
 ox, oy = 44.55, -98.45
 X = 0.36
 pl([(-0.12, st), (X, st), (X, sb), (0.0, sb), (0.0, -0.08)]); pl([(-0.12, st), (-0.12, -0.08)])
@@ -279,9 +264,9 @@ lab(0.30, 0.25, -97.52, 'RC SLAB')
 lab(0.25, 0.12, -97.69, 'M6 HANGER (MAX 0.30)')
 lab(0.015, t + 0.035, -97.86, 'GALV. WALL CHANNEL')
 lab(0.0, 0.02, -98.03, 'SHADOW BEAD - GAP 0.02')
-lab(0.33, 0.006, -98.20, 'GYPSUM BOARD 0.0125 (MR)')
+lab(0.33, 0.006, -98.20, 'GYPSUM BOARD 0.0125')
 lab(-0.06, -0.02, -98.47, 'WALL + PLASTER')
-dtitle('D-02', 'SHADOW GAP 0.02 (ALL ROOMS)', -98.78)
+dtitle('D-02', 'SHADOW GAP 0.02 - NO TOILETS', -98.78)
 
 # ---------- D-03 : CH1 CHANDELIER SUPPORT (master bedroom)
 ox, oy = 45.05, -100.65
@@ -340,17 +325,82 @@ for h, dy in (('312E8', -0.123), ('45444', +0.089)):
     log.append(f'TRACK {h} dy {dy:+.3f}')
 cloud(36.90, -97.22, 37.18, -95.38)
 rev_tag(35.95, -93.40); rev_tag(33.10, -95.85); rev_tag(37.30, -95.30)
+
+# ======================== DECLUTTER (consultant meeting 14-12-2026: plan too busy, dims hard to read)
+def kill(h):
+    if h in E and E[h].is_alive:
+        msp.delete_entity(E[h]); log.append(f'DEL {h}')
+# a) plan: 0.02 shadow dims + 13 "SHADOW ANGLE" labels/leaders -> one general note (see note 5 + D-02)
+for e in list(msp.query('DIMENSION')):
+    p = e.dxf.defpoint
+    if 28.3 < p.x < 43.9 and -105.9 < p.y < -86.2:
+        try: m = e.get_measurement()
+        except Exception: continue
+        if isinstance(m, float) and 0.012 < m < 0.03: kill(e.dxf.handle)
+for h in ('B509A', 'B50E7', 'B5279', 'B5622', 'B5625', 'B564D', 'B5756', 'B575A', 'B575E', 'B5786', 'B57AE', 'B57D6',
+          'B5099', 'B50E6', 'B5278', 'B5621', 'B5624', 'B564C', 'B5755', 'B5759', 'B575D', 'B5785', 'B57AD', 'B57D5'):
+    kill(h)
+# b) plan: duplicated / unreadable dims
+for h in ('B2786', 'B27CE', '43995', '439B6', '320D0', '426A8', '453FF', 'B05C5', '3F742'):
+    kill(h)
+# c) sections: keep only what the fixer needs (ceiling height, plenum, drop, curtain box, groove)
+for h in ('3DD29', '3DD2A', '3DD2B', '3DDF4', '3DDF5', '3DE20', '3DE21', '3DE4C', '3DE4D', '3DE8A',
+          '3DEB6', '3DEB7', '3DEB8', '3DEB9', '3DEBA', 'B5035', '45B92', '45C16', '426D7', '426FE',
+          '30832', '30858', '308A3', '308CE', '45BB9', '45CF0', '45CF1', '45D1C', '45D3D', '45D55', '45D58',
+          'B5013', '45ADD', 'B657A', '42779', 'B5E7D'):
+    kill(h)
+for x0 in (28.75, 33.65, 40.15):
+    text('M6 HANGERS @ 0.60 c/c (MAX) - SEE D-01', x0, -108.10, 0.09, 'G-ANNO-TEXT', 'JA-DETAIL', attach=7)
+E['B56F9'].text = 'SHADOW\\PGAP'
+E['B659B'].text = 'LED GROOVE - SEE D-01'
+# d) plan dims: bigger text (0.10 -> 0.13) without regenerating geometry (keeps original fixed ext. lines)
+for e in list(msp.query('DIMENSION')):
+    p = e.dxf.defpoint
+    if not (28.3 < p.x < 43.9 and -105.9 < p.y < -86.2): continue
+    blk = d.blocks.get(e.dxf.geometry)
+    if blk is None: continue
+    ov = e.override()
+    st = d.dimstyles.get(e.dxf.dimstyle)
+    dsc = ov.get('dimscale', st.dxf.get('dimscale', 1.0) if st else 1.0) or 1.0
+    for t in blk:
+        if t.dxftype() == 'MTEXT' and t.dxf.char_height < 0.125:
+            f = 0.13 / t.dxf.char_height; t.dxf.char_height = 0.13
+            if t.dxf.hasattr('width'): t.dxf.width *= f
+            ov['dimtxt'] = 0.13 / dsc
+    ov.commit()
+
+# e) a few local collisions after the bigger text: move text only
+def movetxt(h, dx, dy):
+    e = E[h]; blk = d.blocks.get(e.dxf.geometry)
+    for t in blk:
+        if t.dxftype() == 'MTEXT':
+            q = t.dxf.insert; t.dxf.insert = Vec3(q.x + dx, q.y + dy, 0)
+            e.dxf.text_midpoint = Vec3(q.x + dx, q.y + dy, 0)
+    e.dxf.dimtype = e.dxf.dimtype | 128
+movetxt('320B9', 0.0, 0.14)     # toilet 01: 0.30 lifted off 0.50
+movetxt('B28C8', 0.0, -0.18)     # toilet 01: 2.30 under its line, clear of 0.85 & 0.60
+movetxt('471B7', -0.35, 0.0)    # bedroom 01: 2.28 clear of 0.55
+movetxt('B285E', 0.81, 0.0)     # dressing: 2.56 clear of R.C.L.
+kill('46291')                   # 0.20 hidden inside wall - not a ceiling dim
+
+# f) hatches that kept an associative link to a deleted entity -> plain hatch
+for hx in msp.query('HATCH'):
+    for path in hx.paths:
+        sbo = getattr(path, 'source_boundary_objects', None)
+        if sbo and any((x not in E or not E[x].is_alive) for x in sbo):
+            path.source_boundary_objects = []; hx.dxf.associative = 0
+
 # ---------- GENERAL NOTES (free corner below plan, right of grid 04)
 notes = ('GENERAL NOTES:\\P'
          '1. DIMENSIONS IN METERS, LEVELS FROM F.F.L.\\P'
          '2. BOARD 0.0125, MR IN TOILETS, GALV. SYSTEM\\P'
          '3. HANGERS 0.60 c/c, MAX 0.30 FROM GROOVE\\P'
          '4. CURTAIN BOX 0.25 FROM WINDOW (TYP.)\\P'
-         '5. SHADOW GAP 0.02 ALL ROOMS - SEE D-02\\P'
+         '5. SHADOW GAP 0.02 ROOMS ONLY - NO TOILETS\\P'
          '6. LIGHTS & ACCESS PANELS AS ELE R01\\P'
          '7. FINAL APPROVAL AFTER MOCK-UP')
 text(notes, 40.55, -104.25, 0.08, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1, width=3.1)
-text('REV 08 - 13 DEC 2026: CURTAIN BOX 0.25, SEC-E2 GROOVE, SHADOW GAP, CH1 DETAIL, BOARD 0.0125, LIGHTS PER ELE R01',
+text('REV 08 - 14 DEC 2026: CURTAIN BOX 0.25, SEC-E2 GROOVE, SHADOW GAP (NOT TOILETS), CH1 DETAIL, BOARD 0.0125, LIGHTS PER ELE R01',
      43.92, -102.95, 0.07, 'G-ANNO-TTLB', 'Century Gothic_2', attach=7, width=3.9)
 
 # ======================== PAPER SPACE: SH-01 whole sheet A3 1:70 ; SH-02 details only A3 1:35 (details read 1:10)
