@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461389.2036111113
+2461389.2085648146
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461389.2036226853
+2461389.2085648146
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-B6E2A
+B6E36
   9
 $SURFTAB1
  70
@@ -929,7 +929,7 @@ $FINGERPRINTGUID
   9
 $VERSIONGUID
   2
-{72012EFA-EB07-4CA6-8EA9-69C0A196AB3D}
+{33433C55-252B-4B11-8885-2300D582644D}
   9
 $EXTNAMES
 290
@@ -1094,14 +1094,6 @@ $REALWORLDSCALE
 $INTERFERECOLOR
  62
 1
-  9
-$INTERFEREOBJVS
-345
-66
-  9
-$INTERFEREVPVS
-346
-67
   9
 $CSHADOW
 280
@@ -1967,9 +1959,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1983,9 +1975,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -2124,8 +2116,6 @@ AcDbViewportTableRecord
 3
  61
 5
-348
-2C
 292
 1
 282
@@ -2473,7 +2463,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -2499,7 +2489,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2525,7 +2515,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2551,7 +2541,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2577,7 +2567,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2603,7 +2593,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2629,7 +2619,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2655,7 +2645,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2681,7 +2671,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2707,7 +2697,7 @@ Continuous
 370
 50
 390
-9
+B6E34
 347
 C
 348
@@ -2733,7 +2723,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2759,7 +2749,7 @@ Dash2
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2785,7 +2775,7 @@ Continuous
 370
 50
 390
-9
+B6E34
 347
 C
 348
@@ -2811,7 +2801,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -2837,7 +2827,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -2863,7 +2853,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -2889,7 +2879,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -2915,7 +2905,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -2941,7 +2931,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -2969,7 +2959,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -2995,7 +2985,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3021,7 +3011,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3047,7 +3037,7 @@ Continuous
 370
 50
 390
-9
+B6E34
 347
 C
 348
@@ -3073,7 +3063,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3127,7 +3117,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3153,7 +3143,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3179,7 +3169,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3205,7 +3195,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3231,7 +3221,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3257,7 +3247,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3283,7 +3273,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3309,7 +3299,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3335,7 +3325,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3361,7 +3351,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3387,7 +3377,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3413,7 +3403,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3439,7 +3429,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3465,7 +3455,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3491,7 +3481,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3517,7 +3507,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3543,7 +3533,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3569,7 +3559,7 @@ Continuous
 370
 50
 390
-9
+B6E34
 347
 C
 348
@@ -3595,7 +3585,7 @@ Continuous
 370
 40
 390
-9
+B6E34
 347
 C
 348
@@ -3621,7 +3611,7 @@ Continuous
 370
 40
 390
-9
+B6E34
 347
 C
 348
@@ -3657,7 +3647,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3683,7 +3673,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3709,7 +3699,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3735,7 +3725,7 @@ Continuous
 370
 0
 390
-9
+B6E34
 347
 C
 348
@@ -3771,7 +3761,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -3799,7 +3789,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3829,7 +3819,7 @@ Continuous
 370
 13
 390
-9
+B6E34
 347
 C
 348
@@ -3855,7 +3845,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -3881,7 +3871,7 @@ Continuous
 370
 13
 390
-9
+B6E34
 347
 C
 348
@@ -3907,7 +3897,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -3933,7 +3923,7 @@ Continuous
 370
 0
 390
-9
+B6E34
 347
 C
 348
@@ -3969,7 +3959,7 @@ Continuous
 370
 70
 390
-9
+B6E34
 347
 C
 348
@@ -3995,7 +3985,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -4021,7 +4011,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -4047,7 +4037,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -4073,7 +4063,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -4121,7 +4111,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -4147,7 +4137,7 @@ Continuous
 370
 9
 390
-9
+B6E34
 347
 C
 348
@@ -4173,7 +4163,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
 348
@@ -4209,7 +4199,7 @@ Continuous
 370
 5
 390
-9
+B6E34
 347
 C
 348
@@ -4237,7 +4227,7 @@ Continuous
 370
 40
 390
-9
+B6E34
 347
 C
 348
@@ -4263,7 +4253,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
   0
@@ -4287,7 +4277,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
   0
@@ -4311,13 +4301,13 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
   0
 LAYER
   5
-B67D5
+B67CF
 330
 1F
 100
@@ -4337,13 +4327,13 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
   0
 LAYER
   5
-B67D6
+B67E2
 330
 1F
 100
@@ -4361,7 +4351,7 @@ Continuous
 370
 -3
 390
-9
+B6E34
 347
 C
   0
@@ -5545,7 +5535,7 @@ AcadAnnoAV
   0
 APPID
   5
-B67D7
+B67E3
 330
 2F
 100
@@ -7803,7 +7793,7 @@ BLOCK_RECORD
 100
 AcDbSymbolTable
  70
-641
+642
   0
 BLOCK_RECORD
   5
@@ -20713,7 +20703,27 @@ AcDbBlockTableRecord
   0
 BLOCK_RECORD
   5
-B67CF
+B67D6
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*Paper_Space1
+340
+B67D9
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+B67D0
 330
 1
 100
@@ -20723,7 +20733,7 @@ AcDbBlockTableRecord
   2
 *Paper_Space
 340
-B67D2
+B67D3
  70
 0
 280
@@ -664307,9 +664317,455 @@ AcDbBlockEnd
   0
 BLOCK
   5
-B67D0
+B67D7
 330
-B67CF
+B67D6
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*Paper_Space1
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*Paper_Space1
+  1
+
+  0
+VIEWPORT
+  5
+B67DA
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-VPRT
+100
+AcDbViewport
+ 10
+148.5
+ 20
+210.0
+ 30
+0.0
+ 40
+297.0
+ 41
+420.0
+ 68
+1
+ 69
+1
+ 12
+148.5
+ 22
+210.0
+ 13
+0.0
+ 23
+0.0
+ 14
+10.0
+ 24
+10.0
+ 15
+10.0
+ 25
+10.0
+ 16
+0.0
+ 26
+0.0
+ 36
+1.0
+ 17
+0.0
+ 27
+0.0
+ 37
+0.0
+ 42
+50.0
+ 43
+0.0
+ 44
+0.0
+ 45
+420.0
+ 50
+0.0
+ 51
+0.0
+ 72
+100
+ 90
+557088
+  1
+
+281
+0
+ 71
+0
+ 74
+0
+110
+0.0
+120
+0.0
+130
+0.0
+111
+1.0
+121
+0.0
+131
+0.0
+112
+0.0
+122
+1.0
+132
+0.0
+ 79
+0
+146
+0.0
+282
+0
+  0
+VIEWPORT
+  5
+B67DB
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-VPRT
+100
+AcDbViewport
+ 10
+148.5
+ 20
+211.0
+ 30
+0.0
+ 40
+112.0
+ 41
+206.0
+ 68
+2
+ 69
+3
+ 12
+45.9
+ 22
+-98.175
+ 13
+0.0
+ 23
+0.0
+ 14
+10.0
+ 24
+10.0
+ 15
+10.0
+ 25
+10.0
+ 16
+0.0
+ 26
+0.0
+ 36
+1.0
+ 17
+0.0
+ 27
+0.0
+ 37
+0.0
+ 42
+50.0
+ 43
+0.0
+ 44
+0.0
+ 45
+7.21
+ 50
+0.0
+ 51
+0.0
+ 72
+100
+ 90
+49152
+  1
+
+281
+0
+ 71
+0
+ 74
+0
+110
+0.0
+120
+0.0
+130
+0.0
+111
+1.0
+121
+0.0
+131
+0.0
+112
+0.0
+122
+1.0
+132
+0.0
+ 79
+0
+146
+0.0
+282
+0
+  0
+LWPOLYLINE
+  5
+B67DC
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-TTLB
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+10.0
+ 20
+10.0
+ 10
+287.0
+ 20
+10.0
+ 10
+287.0
+ 20
+410.0
+ 10
+10.0
+ 20
+410.0
+  0
+LINE
+  5
+B67DD
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-TTLB
+100
+AcDbLine
+ 10
+10.0
+ 20
+388.0
+ 30
+0.0
+ 11
+287.0
+ 21
+388.0
+ 31
+0.0
+  0
+LINE
+  5
+B67DE
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-TTLB
+100
+AcDbLine
+ 10
+10.0
+ 20
+34.0
+ 30
+0.0
+ 11
+287.0
+ 21
+34.0
+ 31
+0.0
+  0
+TEXT
+  5
+B67DF
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-TTLB
+100
+AcDbText
+ 10
+148.5
+ 20
+399.0
+ 30
+0.0
+ 40
+5.0
+  1
+TYPICAL DETAILS  -  SCALE 1:10 @ A3  -  ALL DIMENSIONS IN METERS
+  7
+JA-DETAIL
+ 72
+1
+ 11
+148.5
+ 21
+399.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+B67E0
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-TTLB
+100
+AcDbText
+ 10
+148.5
+ 20
+25.0
+ 30
+0.0
+ 40
+3.5
+  1
+VILLA JAEEDA - TYPE (A)  -  FIRST FLOOR CEILING  -  R-SH-JA-ARCH-0007-R08  -  SHEET 02 OF 02
+  7
+JA-DETAIL
+ 72
+1
+ 11
+148.5
+ 21
+25.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+B67E1
+330
+B67D6
+100
+AcDbEntity
+ 67
+1
+  8
+G-ANNO-TTLB
+100
+AcDbText
+ 10
+148.5
+ 20
+17.0
+ 30
+0.0
+ 40
+3.0
+  1
+D-01 / D-02 / D-03 ENLARGED FROM SHEET 01 (1:20)
+  7
+JA-DETAIL
+ 72
+1
+ 11
+148.5
+ 21
+17.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+ENDBLK
+  5
+B67D8
+330
+B67D6
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+B67D1
+330
+B67D0
 100
 AcDbEntity
   8
@@ -664333,9 +664789,9 @@ AcDbBlockBegin
   0
 ENDBLK
   5
-B67D1
+B67D2
 330
-B67CF
+B67D0
 100
 AcDbEntity
   8
@@ -1321551,7 +1322007,7 @@ AcDbMText
  71
 6
   1
-SHEET 01 OF 01
+SHEET 01 OF 02
   7
 Century Gothic_2
   0
@@ -1326629,35 +1327085,35 @@ Century Gothic_2
   0
 VIEWPORT
   5
-B67D3
+B67D4
 330
-B67CF
+B67D0
 100
 AcDbEntity
  67
 1
   8
-VIEWPORTS
+G-ANNO-VPRT
 100
 AcDbViewport
  10
-228096.0
+148.5
  20
-322560.0
+210.0
  30
 0.0
  40
-501811.2
+297.0
  41
-709632.0
+420.0
  68
 1
  69
 1
  12
-228096.0
+148.5
  22
-322560.0
+210.0
  13
 0.0
  23
@@ -1326689,7 +1327145,7 @@ AcDbViewport
  44
 0.0
  45
-709632.0
+420.0
  50
 0.0
  51
@@ -1326733,9 +1327189,9 @@ AcDbViewport
   0
 VIEWPORT
   5
-B67D4
+B67D5
 330
-B67CF
+B67D0
 100
 AcDbEntity
  67
@@ -1326801,7 +1327257,7 @@ AcDbViewport
  72
 100
  90
-16384
+49152
   1
 
 281
@@ -1326921,11 +1327377,11 @@ AEC_PROPERTY_SET_DEFS
   3
 EZDXF_META
 350
-B67D8
+B67E4
   3
 ACAD_PLOTSTYLENAME
 350
-B6E27
+B6E33
   0
 DICTIONARY
   5
@@ -1327469,7 +1327925,11 @@ Model
   3
 SH-01 FF CEILING PLAN
 350
-B67D2
+B67D3
+  3
+SH-02 TYPICAL DETAILS
+350
+B67D9
   0
 DICTIONARY
   5
@@ -1330571,7 +1331031,7 @@ DictionaryVariables
   0
 LAYOUT
   5
-B67D2
+B67D3
 330
 18
 100
@@ -1330693,13 +1331153,141 @@ SH-01 FF CEILING PLAN
  76
 1
 330
-B67CF
+B67D0
 331
-B67D3
+B67D4
+  0
+LAYOUT
+  5
+B67D9
+330
+18
+100
+AcDbPlotSettings
+  1
+
+  2
+DWG To PDF.pc3
+  4
+ISO_full_bleed_A3_(297.00_x_420.00_MM)_(297.00_x_420.00_MM)
+  6
+
+ 40
+0.0
+ 41
+0.0
+ 42
+0.0
+ 43
+0.0
+ 44
+297.0
+ 45
+420.0
+ 46
+0.0
+ 47
+0.0
+ 48
+0.0
+ 49
+0.0
+140
+0.0
+141
+0.0
+142
+0.0078125
+143
+12.0
+ 70
+672
+ 72
+1
+ 73
+0
+ 74
+5
+  7
+monochrome.ctb
+ 75
+1
+ 76
+0
+ 77
+2
+ 78
+300
+147
+1.0
+148
+0.0
+149
+0.0
+100
+AcDbLayout
+  1
+SH-02 TYPICAL DETAILS
+ 70
+1
+ 71
+4
+ 10
+-0.0
+ 20
+-0.0
+ 11
+297.0
+ 21
+420.0
+ 12
+0.0
+ 22
+0.0
+ 32
+0.0
+ 14
+1e+20
+ 24
+1e+20
+ 34
+1e+20
+ 15
+-1e+20
+ 25
+-1e+20
+ 35
+-1e+20
+146
+0.0
+ 13
+0.0
+ 23
+0.0
+ 33
+0.0
+ 16
+1.0
+ 26
+0.0
+ 36
+0.0
+ 17
+0.0
+ 27
+1.0
+ 37
+0.0
+ 76
+1
+330
+B67D6
+331
+B67DA
   0
 DICTIONARY
   5
-B67D8
+B67E4
 330
 B
 100
@@ -1330711,23 +1331299,23 @@ AcDbDictionary
   3
 WRITTEN_BY_EZDXF
 350
-B67D9
+B67E5
   0
 DICTIONARYVAR
   5
-B67D9
+B67E5
 330
-B67D8
+B67E4
 100
 DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T04:53:13.121854+00:00
+1.4.5 @ 2026-12-14T05:00:20.621817+00:00
   0
 ACDBDICTIONARYWDFLT
   5
-B6E27
+B6E33
 330
 B
 100
@@ -1330737,17 +1331325,17 @@ AcDbDictionary
   3
 Normal
 350
-B6E28
+B6E34
 100
 AcDbDictionaryWithDefault
 340
-B6E28
+B6E34
   0
 ACDBPLACEHOLDER
   5
-B6E28
+B6E34
 330
-B6E27
+B6E33
   0
 ENDSEC
   0

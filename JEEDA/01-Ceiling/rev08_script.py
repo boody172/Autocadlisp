@@ -1,3 +1,4 @@
+from ezdxf.enums import TextEntityAlignment
 import math, ezdxf
 from ezdxf import bbox
 from ezdxf.math import Vec3, Matrix44
@@ -201,7 +202,7 @@ E['3513D'].dxf.insert = (37.42, -99.41); E['35143'].dxf.insert = (35.305, -94.46
 cloud(45.95, -93.75, 47.75, -93.25); rev_tag(47.85, -93.20)
 E['3051C'].text = E['3051C'].text.replace('R07', 'R08')
 E['B2940'].text = '13  DEC, 2026'
-text('SHEET 01 OF 01', 47.75, -111.33, 0.06, 'G-ANNO-TTLB', 'Century Gothic_2', attach=6)
+text('SHEET 01 OF 02', 47.75, -111.33, 0.06, 'G-ANNO-TTLB', 'Century Gothic_2', attach=6)
 
 # ======================== TYPICAL DETAILS ON SHEET 01 (title-column free panel) - drawn x3.5 = 1:20 on A3 @ 1:70
 S = 3.5
@@ -352,19 +353,35 @@ text(notes, 40.55, -104.25, 0.08, 'G-ANNO-TEXT', 'JA-DETAIL', attach=1, width=3.
 text('REV 08 - 13 DEC 2026: CURTAIN BOX 0.25, SEC-E2 GROOVE, SHADOW GAP, CH1 DETAIL, BOARD 0.0125, LIGHTS PER ELE R01',
      43.92, -102.95, 0.07, 'G-ANNO-TTLB', 'Century Gothic_2', attach=7, width=3.9)
 
-# ======================== PAPER SPACE (MVSETUP equivalent): A3 portrait, 1:70, monochrome, viewport locked
+# ======================== PAPER SPACE: SH-01 whole sheet A3 1:70 ; SH-02 details only A3 1:35 (details read 1:10)
 FY = (-113.94 + -85.79) / 2
-for lname, cx in (('SH-01 FF CEILING PLAN', (27.93 + 47.95) / 2),):
+layer('G-ANNO-VPRT', 8); d.layers.get('G-ANNO-VPRT').dxf.plot = 0
+LAYS = (('SH-01 FF CEILING PLAN', (27.93 + 47.95) / 2, FY, 70.0, (148.5, 210.0), (297.0, 420.0)),
+        ('SH-02 TYPICAL DETAILS', 45.90, -98.175, 35.0, (148.5, 211.0), (112.0, 206.0)))
+for lname, cx, cy, sc, vc, vs in LAYS:
     if lname in d.layouts: d.layouts.delete(lname)
     L = d.layouts.new(lname)
     L.page_setup(size=(297, 420), margins=(0, 0, 0, 0), units='mm', offset=(0, 0), rotation=0, scale=1,
                  name='ISO_full_bleed_A3_(297.00_x_420.00_MM)', device='DWG To PDF.pc3')
     L.dxf_layout.dxf.current_style_sheet = 'monochrome.ctb'
-    vp = L.add_viewport(center=(148.5, 210), size=(297, 420), view_center_point=(cx, FY), view_height=420 / 1000 * 70,
+    L.reset_main_viewport(center=(148.5, 210.0), size=(297.0, 420.0))
+    mv = L.main_viewport()
+    mv.dxf.view_center_point = (148.5, 210.0); mv.dxf.view_height = 420.0; mv.dxf.layer = 'G-ANNO-VPRT'
+    vp = L.add_viewport(center=vc, size=vs, view_center_point=(cx, cy), view_height=vs[1] / 1000 * sc,
                         dxfattribs={'layer': 'G-ANNO-VPRT'})
-    vp.dxf.flags = vp.dxf.flags | 16384          # display locked
-    layer('G-ANNO-VPRT', 8); d.layers.get('G-ANNO-VPRT').dxf.plot = 0
-    log.append(f'layout {lname}: A3 1:70')
+    vp.dxf.status = 2
+    vp.dxf.flags = 32768 | 16384                 # always enabled + display locked
+    log.append(f'layout {lname}: A3 1:{sc:g}')
+    if lname.startswith('SH-02'):
+        a = {'layer': 'G-ANNO-TTLB'}
+        L.add_lwpolyline([(10, 10), (287, 10), (287, 410), (10, 410)], close=True, dxfattribs=a)
+        L.add_line((10, 388), (287, 388), dxfattribs=a); L.add_line((10, 34), (287, 34), dxfattribs=a)
+        L.add_text('TYPICAL DETAILS  -  SCALE 1:10 @ A3  -  ALL DIMENSIONS IN METERS', height=5.0,
+                   dxfattribs={**a, 'style': 'JA-DETAIL'}).set_placement((148.5, 399), align=TextEntityAlignment.MIDDLE_CENTER)
+        L.add_text('VILLA JAEEDA - TYPE (A)  -  FIRST FLOOR CEILING  -  R-SH-JA-ARCH-0007-R08  -  SHEET 02 OF 02', height=3.5,
+                   dxfattribs={**a, 'style': 'JA-DETAIL'}).set_placement((148.5, 25), align=TextEntityAlignment.MIDDLE_CENTER)
+        L.add_text('D-01 / D-02 / D-03 ENLARGED FROM SHEET 01 (1:20)', height=3.0,
+                   dxfattribs={**a, 'style': 'JA-DETAIL'}).set_placement((148.5, 17), align=TextEntityAlignment.MIDDLE_CENTER)
 
 for _old in ('plan ceiling', 'SH-02 SECTIONS & DETAILS'):
     if _old in d.layouts: d.layouts.delete(_old)
