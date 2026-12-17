@@ -1,7 +1,8 @@
 """Staircase Type B railing - SIMPLE GUIDE sheet (A3, colour, minimum lines)."""
-import sys, math, ezdxf
+import sys, os, math, ezdxf
 from ezdxf.enums import TextEntityAlignment as TA
 OUT = sys.argv[1]
+LOGO_DIR = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.path.abspath(OUT))
 d = ezdxf.new('R2018', setup=True)
 d.units = 6
 m = d.modelspace()
@@ -134,66 +135,61 @@ for n, tgt, at in [(1, (1.20, nl(1.20) + RH - 0.025), (1.85, 2.05)),
     bubble(m, n, (EX + at[0], at[1]), 0.065)
 
 # ================================================================ PAPER (A3 mm)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from company_tb import add_company_tb
 L = d.layouts.new('SIMPLE GUIDE')
 L.page_setup(size=(420, 297), margins=(0, 0, 0, 0), units='mm')
 PL(L, [(10, 10), (410, 10), (410, 287), (10, 287)], 'TEXT', True)
+L.add_line((360, 10), (360, 287), dxfattribs={'layer': 'TEXT'})
 def vp(x0, y0, x1, y1, cx, cy, mm_per_m):
     v = L.add_viewport(center=((x0 + x1) / 2, (y0 + y1) / 2), size=(x1 - x0, y1 - y0),
                        view_center_point=(cx, cy), view_height=(y1 - y0) / mm_per_m)
     v.dxf.layer = 'VP'; return v
-T(L, 'STAIRCASE RAILING  -  SIMPLE GUIDE', (215, 276), 7, st='ARB')
-T(L, 'VILLA TYPE (B)  -  GLASS RAILING WITH STAINLESS STEEL POSTS AND HANDRAIL', (215, 266), 3.5)
-# plans
-vp(18, 150, 116, 258, 1.84, 1.75, 20)
-vp(120, 150, 218, 258, 6 + 1.84, 1.75, 20)
-for x, n, a, b in [(67, 1, 'GROUND FLOOR  >  FIRST FLOOR', 'Glass railing on 3 sides of the well  (about 5.1 m)'),
-                   (169, 2, 'FIRST FLOOR  >  ROOF', 'Glass railing on 4 sides  (about 5.8 m)  -  side A repeated at roof')]:
-    L.add_circle((x - 43, 141), 4, dxfattribs={'layer': 'TEXT', 'color': 1}); T(L, str(n), (x - 43, 141), 4.5, st='ARB', col=1)
-    T(L, a, (x - 37, 142.5), 3.5, al=TA.MIDDLE_LEFT, st='ARB'); T(L, b, (x - 37, 137), 2.6, al=TA.MIDDLE_LEFT)
-    T(L, 'SCALE 1:50', (x - 37, 132.5), 2.2, al=TA.MIDDLE_LEFT, col=8)
-T(L, 'A', (120 + 49 + (2.85 + 0.25 - 1.84) * 20 + 2, 150 + 54), 3.5, st='ARB', col=1)
-# legend
-ly = 122
+T(L, 'STAIRCASE RAILING  -  SIMPLE GUIDE', (185, 276), 7, st='ARB')
+T(L, 'VILLA TYPE (B)  -  GLASS RAILING WITH STAINLESS STEEL POSTS AND HANDRAIL', (185, 266), 3.5)
+vp(14, 150, 112, 258, 1.84, 1.75, 20)
+vp(114, 150, 212, 258, 6 + 1.84, 1.75, 20)
+for x0, n, a_, b_ in [(14, 1, 'GROUND FLOOR  >  FIRST FLOOR', 'Glass railing on 3 sides of the well (about 5.1 m)'),
+                      (114, 2, 'FIRST FLOOR  >  ROOF', 'Glass railing on 4 sides (about 5.8 m). Side A also at roof')]:
+    L.add_circle((x0 + 4, 141), 4, dxfattribs={'layer': 'TEXT', 'color': 1}); T(L, str(n), (x0 + 4, 141), 4.5, st='ARB', col=1)
+    T(L, a_, (x0 + 10, 142.5), 3.4, al=TA.MIDDLE_LEFT, st='ARB'); T(L, b_, (x0 + 10, 137), 2.4, al=TA.MIDDLE_LEFT)
+    T(L, 'SCALE 1:50', (x0 + 10, 132.5), 2.2, al=TA.MIDDLE_LEFT, col=8)
+T(L, 'A', (163 + (2.85 + 0.25 - 1.84) * 20 + 2, 204), 3.5, st='ARB', col=1)
+ly = 120
 items = [('line', 1, 'GLASS RAILING'), ('dot', 7, 'POST'), ('line', 30, 'WALL HANDRAIL'), ('arrow', 3, 'GOING UP')]
-for i, (k, c, s) in enumerate(items):
-    x = 22 + i * 50
+for i, (k, c, s_) in enumerate(items):
+    x = 16 + i * 49
     if k == 'line':
         e = PL(L, [(x, ly), (x + 12, ly)], 'TEXT', w=1.2); e.dxf.color = c
     elif k == 'dot':
         h = L.add_hatch(color=7); h.paths.add_edge_path().add_arc((x + 6, ly), 1.3, 0, 360)
     else:
         e = PL(L, [(x, ly), (x + 9, ly)], 'TEXT', w=0.4); e.dxf.color = 3
-        s_ = L.add_solid([(x + 12, ly), (x + 9, ly + 1.5), (x + 9, ly - 1.5)]); s_.dxf.color = 3
-    T(L, s, (x + 15, ly), 2.8, al=TA.MIDDLE_LEFT, st='ARB')
-# big numbers
-boxes = [('0.95 m', 'HANDRAIL HEIGHT\\Pabove step edge or floor'), ('0.90 m', 'MAXIMUM DISTANCE\\Pbetween posts'),
-         ('6+6 mm', 'SAFETY GLASS\\Plaminated, clear'), ('SS 316', 'STAINLESS STEEL\\Pposts and handrails')]
-for i, (big, cap) in enumerate(boxes):
-    x0 = 18 + i * 50
-    PL(L, [(x0, 52), (x0 + 46, 52), (x0 + 46, 108), (x0, 108)], 'TEXT', True)
-    T(L, big, (x0 + 23, 88), 7, st='ARB', col=1)
-    c1, c2 = cap.split('\\P')
-    T(L, c1, (x0 + 23, 72), 2.8, st='ARB'); T(L, c2, (x0 + 23, 66), 2.6)
-# elevation
-vp(226, 132, 404, 258, EX + 0.72, 0.92, 50)
-L.add_circle((233, 124), 4, dxfattribs={'layer': 'TEXT', 'color': 1}); T(L, '3', (233, 124), 4.5, st='ARB', col=1)
-T(L, 'TYPICAL RAILING ON THE STAIR', (239, 125.5), 3.5, al=TA.MIDDLE_LEFT, st='ARB')
-T(L, 'Same railing on landings: 0.95 m above floor', (239, 120), 2.6, al=TA.MIDDLE_LEFT)
-T(L, 'SCALE 1:20', (239, 115.5), 2.2, al=TA.MIDDLE_LEFT, col=8)
-# parts key
+        so = L.add_solid([(x + 12, ly), (x + 9, ly + 1.5), (x + 9, ly - 1.5)]); so.dxf.color = 3
+    T(L, s_, (x + 15, ly), 2.8, al=TA.MIDDLE_LEFT, st='ARB')
+boxes = [('0.95 m', 'HANDRAIL HEIGHT', 'above step edge or floor'), ('0.90 m', 'MAXIMUM DISTANCE', 'between posts'),
+         ('6+6 mm', 'SAFETY GLASS', 'laminated, clear'), ('SS 316', 'STAINLESS STEEL', 'posts and handrails')]
+for i, (big, c1, c2) in enumerate(boxes):
+    x0 = 14 + i * 50
+    PL(L, [(x0, 38), (x0 + 46, 38), (x0 + 46, 100), (x0, 100)], 'TEXT', True)
+    T(L, big, (x0 + 23, 82), 7, st='ARB', col=1)
+    T(L, c1, (x0 + 23, 62), 2.8, st='ARB'); T(L, c2, (x0 + 23, 56), 2.6)
+vp(216, 135, 356, 258, EX + 0.72, 0.92, 50)
+L.add_circle((222, 126), 4, dxfattribs={'layer': 'TEXT', 'color': 1}); T(L, '3', (222, 126), 4.5, st='ARB', col=1)
+T(L, 'TYPICAL RAILING ON THE STAIR', (228, 127.5), 3.4, al=TA.MIDDLE_LEFT, st='ARB')
+T(L, 'Same railing on landings: 0.95 m above floor', (228, 122), 2.4, al=TA.MIDDLE_LEFT)
+T(L, 'SCALE 1:20', (228, 117.5), 2.2, al=TA.MIDDLE_LEFT, col=8)
 rows = [('HANDRAIL', 'Stainless steel round tube 50.8 mm'), ('GLASS', '6+6 mm laminated glass, 3 cm above steps'),
         ('POST', 'Stainless steel round tube 50.8 mm'), ('CLAMP', 'Stainless steel, 2 on each glass side'),
         ('BASE COVER', 'Stainless steel cover over the marble')]
-T(L, 'PARTS', (228, 106), 3.2, al=TA.MIDDLE_LEFT, st='ARB')
-for i, (a, b) in enumerate(rows):
-    y = 98 - i * 9.5
-    L.add_circle((232, y), 3.2, dxfattribs={'layer': 'TEXT', 'color': 1}); T(L, str(i + 1), (232, y), 3.4, st='ARB', col=1)
-    T(L, a, (238, y), 3.0, al=TA.MIDDLE_LEFT, st='ARB'); T(L, b, (271, y), 2.8, al=TA.MIDDLE_LEFT)
-# title strip
-for x in (130, 300, 360): L.add_line((x, 10), (x, 40), dxfattribs={'layer': 'TEXT'})
-L.add_line((10, 40), (410, 40), dxfattribs={'layer': 'TEXT'})
-for x, a, b in [(14, 'PROJECT', 'JEEDA VILLAS - HOFUF'), (134, 'DRAWING', 'STAIR RAILING - SIMPLE GUIDE (SK-01)'),
-                (304, 'REFERENCE', 'R-SH-JA-ARCH-006-R00'), (364, 'DATE', '17-DEC-2026')]:
-    T(L, a, (x, 34), 2.2, al=TA.MIDDLE_LEFT, col=8); T(L, b, (x, 24), 3.2, al=TA.MIDDLE_LEFT, st='ARB')
-T(L, 'For explanation only. Construction details: see R-SH-JA-ARCH-006-R00.  All dimensions in metres.', (134, 15), 2.3, al=TA.MIDDLE_LEFT, col=8)
+T(L, 'PARTS', (217, 104), 3.2, al=TA.MIDDLE_LEFT, st='ARB')
+for i, (a_, b_) in enumerate(rows):
+    y = 95 - i * 9.5
+    L.add_circle((221, y), 3.2, dxfattribs={'layer': 'TEXT', 'color': 1}); T(L, str(i + 1), (221, y), 3.4, st='ARB', col=1)
+    T(L, a_, (227, y), 2.9, al=TA.MIDDLE_LEFT, st='ARB'); T(L, b_, (254, y), 2.6, al=TA.MIDDLE_LEFT)
+T(L, 'For explanation only. Construction details: see R-SH-JA-ARCH-006-R00.  All dimensions in metres.', (14, 20), 2.6, al=TA.MIDDLE_LEFT, col=8)
+add_company_tb(d, L, (362, 12, 408, 285), dict(
+    dwg_no='R - SH - JA - ARCH - 006- SK01', title='STAIR RAILING - SIMPLE GUIDE', dwg_type='SKETCH',
+    date='17- DEC , 2026', notes=['1. FOR EXPLANATION ONLY.', '2. ALL DIMENSIONS IN METRES.', '3. FOR DETAILS SEE', '    R-SH-JA-ARCH-006-R00.']),
+    LOGO_DIR)
 d.saveas(OUT); print('saved')
