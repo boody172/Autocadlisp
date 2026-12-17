@@ -203,7 +203,7 @@ for letter, tip, at in [('A', (-117.03, Y(0.47)), (-116.85, Y(1.20))),
 
 # headroom (comment 5) – vertical clear height from pitch (nosing) line
 slope = 0.17 / 0.29
-nos = lambda x: 0.603 + (F1[0][0] - x) * slope
+nos = lambda x: 0.6028 + 0.0086 + (F1[0][0] - x) * slope      # top of tread at nosing (arc centre + r 0.0086)
 HR = []
 for x, top, lab, txt in [(-117.8487, 3.2715, 'G.F BULKHEAD', '<> MIN. CLEAR HEADROOM'), (-118.3867, 3.6604, 'SOFFIT OF FLIGHT 21-25', '<> CLEAR HEADROOM')]:
     hgt = top - nos(x)

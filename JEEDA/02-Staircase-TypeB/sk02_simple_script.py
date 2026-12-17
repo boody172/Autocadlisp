@@ -116,7 +116,7 @@ for y, a, b in [(0.75, 'GROUND FLOOR', '+0.45'), (4.20, 'FIRST FLOOR', '+3.85'),
 # clear heights (green)
 H = []
 xa = 1.9313; za = pitch1(xa); H.append(('A', xa, za, 3.2715))
-xb = 1.00; H.append(('B', xb, pitch1(xb), pitch_soffit(xb)))
+xb = 1.3933; H.append(('B', xb, pitch1(xb), pitch_soffit(xb)))
 H.append(('C', 3.35, 3.85, 6.7515))
 for _, x, z0_, z1_ in H:
     dm = m.add_linear_dim(base=(X(x), (z0_ + z1_) / 2), p1=(X(x), z0_), p2=(X(x), z1_), angle=90, dimstyle=DS50,
