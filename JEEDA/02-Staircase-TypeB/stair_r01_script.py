@@ -122,6 +122,28 @@ def hatch_poly(sp, pts, lay, pattern='SOLID', scale=1.0, angle=0, color=None):
     h.paths.add_polyline_path(pts, is_closed=True)
     return h
 
+
+from ezdxf import bbox as _bbox
+BANDS = [(-122.45, -119.75, -113.66, -113.585), (-122.42, -122.325, -113.66, -112.28), (-122.45, -120.55, -112.365, -112.28),
+         (-115.70, -113.98, -113.66, -113.585), (-115.67, -115.565, -113.66, -112.28), (-115.70, -113.98, -112.365, -112.28),
+         (-114.09, -113.995, -113.66, -112.28)]
+def remove_plan_rail_leftovers():
+    n = 0
+    for e in list(m):
+        if e.dxf.layer != '0' or e.dxftype() not in ('LWPOLYLINE', 'LINE', 'CIRCLE', 'ARC', 'HATCH', 'POLYLINE'):
+            continue
+        try:
+            bb = _bbox.extents([e], fast=True)
+        except Exception:
+            continue
+        if not bb.has_data:
+            continue
+        bands = BANDS + ([(-122.45, -119.75, -113.66, -113.55), (-115.70, -113.98, -113.66, -113.55)] if e.dxftype() == 'CIRCLE' else [])
+        for x0, x1, y0, y1 in bands:
+            if bb.extmin.x >= x0 and bb.extmax.x <= x1 and bb.extmin.y >= y0 and bb.extmax.y <= y1:
+                m.delete_entity(e); n += 1
+                break
+    return n
 # ------------------------------------------------------------------ 1. remove railing (comment 1)
 RAIL = """2E248 2E2DB 2EE94 3475B 34763 3477E 2E2BA 2E2DA 2EE93 3475A 34762 3477D
 2E292 2E294 2E2DC 2E2DD 2EE95 2EE96 3475C 3475D 34764 34765 3477F 34780
@@ -135,6 +157,7 @@ for h in RAIL:
         m.delete_entity(e); gone += 1
 print('railing entities removed:', gone, '/', len(RAIL))
 
+print('plan leftovers removed:', remove_plan_rail_leftovers())
 # ------------------------------------------------------------------ 2. section additions
 sp_layer = 'A-ANNO-HDRM'
 TH = 0.075     # section text height (≈1.4mm @ ~1:53)
