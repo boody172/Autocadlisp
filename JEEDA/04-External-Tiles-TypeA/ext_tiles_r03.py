@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from company_tb import add_company_tb
 OUT = sys.argv[1]
 LOGO_DIR = os.path.dirname(os.path.abspath(OUT))
-TILE, JNT = 0.45, 0.003            # FF8 ceramic 45x45, 3 mm joint
+TILE, JNT = 0.50, 0.003            # FF8 ceramic 50x50, 3 mm joint
 MOD = TILE + JNT
 d = ezdxf.new('R2018', setup=True); d.units = 6
 m = d.modelspace()
@@ -183,7 +183,7 @@ def vdims(x, oy, build, style):
     for t, *_ in build:
         if t >= 0.03: dim((x, y), (x, y - t), (x - 0.07, 0), style, 90)
         y -= t
-D1 = [(0.010, 'MARBLE', 254, 'SOLID', 1, 'FF8 CERAMIC 45x45, 10 mm, JOINT 3 mm'),
+D1 = [(0.010, 'MARBLE', 254, 'SOLID', 1, 'FF8 CERAMIC 50x50, 10 mm, JOINT 3 mm'),
       (0.050, 'MORT', 42, 'AR-SAND', 0.003, 'MORTAR BED 1:4, 50 mm, TO FALLS'),
       (0.002, 'TEXT', 5, 'SOLID', 1, 'POLYETHYLENE SHEET 0.2 mm'),
       (0.100, 'CONC', 252, 'AR-CONC', 0.004, 'PLAIN CONCRETE C20, 100 mm + MESH'),
@@ -279,7 +279,7 @@ T(L1, 'VILLA TYPE (A)', (142, 270.5), 3.5, TA.MIDDLE_LEFT)
 vp(L1, 13, 13, 135, 284, 4.9, 11.6, 10)
 caption(L1, 142, 40, 'A', 'EXTERNAL TILES PLAN', None, 'SCALE 1:100', 1)
 T(L1, 'COLOURS', (142, 258), 3.0, TA.MIDDLE_LEFT, 'ARB')
-keys = [('fill', 40, 'FF8  CERAMIC 45x45 GREY', 'yards + side passage, joint 3 mm', None),
+keys = [('fill', 40, 'FF8  CERAMIC 50x50 GREY', 'yards + side passage, joint 3 mm', None),
         ('fill', 32, 'FF3  INTERLOCK 100 mm', 'parking - as tender drawing', 'HERRING'),
         ('fill', 250, 'FF9  BLACK MARQUINA', 'entrance steps ST-1..ST-4', None),
         ('dash', 1, 'MOVEMENT JOINT 10 mm', 'max. bay 3.6 x 3.6 m, see detail 4', None),
@@ -307,7 +307,7 @@ for name, w, l, ix, iy in setout_rows:
     for c, v in zip(cols, vals): T(L1, v, (tx + c + 1.5, y - 3.5), 2.0, TA.MIDDLE_LEFT)
     y -= 7
 for c in cols[1:-1]: L1.add_line((tx + c, ty - 3), (tx + c, y), dxfattribs={'layer': 'TEXT'})
-T(L1, 'Half tile = 22.5 cm. Start setting-out from the zone centre line; cuts go to the walls / under skirting.', (tx, y - 5), 2.0, TA.MIDDLE_LEFT, col=8)
+T(L1, 'Half tile = 25 cm. Start setting-out from the zone centre line; cuts go to the walls / under skirting.', (tx, y - 5), 2.0, TA.MIDDLE_LEFT, col=8)
 # step schedule
 sy = y - 16
 T(L1, 'ENTRANCE STEPS', (tx, sy), 3.0, TA.MIDDLE_LEFT, 'ARB')
