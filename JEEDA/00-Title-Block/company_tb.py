@@ -26,6 +26,7 @@ def add_company_tb(doc, sp, box, fields, logo_dir, style='AR', bold='ARB'):
         sp.add_lwpolyline([P(*p) for p in pts], close=closed, dxfattribs={'layer': 'TTLB'})
     rep = {'3EDF': fields.get('dwg_no'), '3F1D': fields.get('dwg_type'), '5342': fields.get('date'),
            '3EE6': '{\\LMain CONTRACTOR}', '3F1C': '{\\LDRAWING TYPE}'}
+    if fields.get('project'): rep['156B4'] = fields['project']
     for t in TB['mtext']:
         if t['h'] in SKIP:
             continue
