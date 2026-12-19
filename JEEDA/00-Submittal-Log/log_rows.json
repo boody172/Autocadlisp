@@ -1,0 +1,361 @@
+[
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Blockwork Layout Plans (GF / FF / Roof)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Blockwork Layout Plans (GF / FF / Roof)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Plastering & Render Details (internal / external)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Plastering & Render Details (internal / external)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Gypsum Board Ceiling Plans & Details - GF",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Gypsum Board Ceiling Plans & Details - GF",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Gypsum Board Ceiling Plans & Details - FF",
+  "no": "",
+  "rev": "R08",
+  "status": "",
+  "remarks": "TBC. Det.2 / Det.4 trimless track revision + RFI to electrical pending"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Gypsum Board Ceiling Plans & Details - FF",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Paint Colour Schedule & Elevations (internal / external)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Paint Colour Schedule & Elevations (internal / external)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Floor Tiles Layout - Ceramic / Porcelain (GF / FF / Roof)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Floor Tiles Layout - Ceramic / Porcelain (GF / FF / Roof)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Wall Tiles - Toilets & Kitchen Elevations",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Wall Tiles - Toilets & Kitchen Elevations",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Staircase Marble Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Staircase Marble Details",
+  "no": "R-SH-JA-ARCH-005",
+  "rev": "R00",
+  "ref": "R-482-JA-SD-ARC-0055-00",
+  "code": "C",
+  "status": "Rejected - Revise & Resubmit",
+  "comments": "1) separate railing submittal 2) skirting missing 3) finishing material missing 4) junction with floor tiles 5) min. headroom",
+  "action": "All 5 comments closed in R01",
+  "remarks": ""
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Staircase Marble Details",
+  "no": "R-SH-JA-ARCH-005",
+  "rev": "R01",
+  "status": "Ready to Submit",
+  "remarks": "Prepared 17-Dec-2026 (2 sheets) + SK-02 simple guide",
+  "sub": "",
+  "code": "",
+  "action": "Submit R01 with response-to-comments sheet"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Staircase Glass Railing / Handrail",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Staircase Glass Railing / Handrail",
+  "no": "R-SH-JA-ARCH-006 (No. TBC)",
+  "rev": "R00",
+  "status": "Ready to Submit",
+  "remarks": "Prepared 17-Dec-2026 + SK-01. Glass spec / 0.95 height / roof guard to confirm",
+  "action": "Submit as separate submittal (per comment 1 on 005-R00)"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Doors Schedule & Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Doors Schedule & Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Aluminium Windows & Glazing Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Aluminium Windows & Glazing Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Glass Partitions & Glass Doors",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Glass Partitions & Glass Doors",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Facade Wooden Louvers Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Facade Wooden Louvers Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Kitchen Layout & Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Kitchen Layout & Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Toilet Details (sanitary, vanity, mirrors)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Toilet Details (sanitary, vanity, mirrors)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Marble Thresholds & Window Sills",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Marble Thresholds & Window Sills",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "External Works - Granite & Interlock Layout",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "External Works - Granite & Interlock Layout",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A",
+  "title": "Roof Finishes & Drainage Slopes",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "B",
+  "title": "Roof Finishes & Drainage Slopes",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A & B",
+  "title": "Waterproofing Details (roof / wet areas)",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ },
+ {
+  "disc": "ARCH",
+  "type": "A & B",
+  "title": "Thermal Insulation Details",
+  "no": "",
+  "rev": "",
+  "status": "",
+  "remarks": "TBC - status to be confirmed"
+ }
+]

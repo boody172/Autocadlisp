@@ -1,0 +1,173 @@
+[
+ {
+  "prio": "DONE",
+  "item": "Blockwork (Tabouk)",
+  "ref": "Tender",
+  "spec": "As per tender",
+  "status": "Approved",
+  "before": "",
+  "remarks": ""
+ },
+ {
+  "prio": "DONE",
+  "item": "Plaster / Render",
+  "ref": "Tender",
+  "spec": "Cement plaster",
+  "status": "Approved",
+  "before": "",
+  "remarks": ""
+ },
+ {
+  "prio": "DONE",
+  "item": "Gypsum Board Ceilings",
+  "ref": "Tender",
+  "spec": "Gypsum board + white paint",
+  "status": "Approved",
+  "before": "",
+  "remarks": ""
+ },
+ {
+  "prio": "DONE",
+  "item": "Paints (internal / external)",
+  "ref": "Tender",
+  "spec": "Light beige / light grey / white plastic paint",
+  "status": "Approved",
+  "before": "",
+  "remarks": ""
+ },
+ {
+  "prio": "DONE",
+  "item": "Ceramic Tiles & Skirting",
+  "ref": "Tender",
+  "spec": "Ceramic tiles + ceramic skirting",
+  "status": "Approved",
+  "before": "",
+  "remarks": ""
+ },
+ {
+  "prio": "1-URGENT",
+  "item": "Waterproofing (roof / wet areas)",
+  "ref": "WATER INSULATION",
+  "spec": "As per tender spec",
+  "status": "Not Submitted",
+  "before": "Floor tiling of toilets / kitchen / roof",
+  "remarks": ""
+ },
+ {
+  "prio": "1-URGENT",
+  "item": "Thermal Insulation",
+  "ref": "THERMAL INSULATION",
+  "spec": "As per tender spec",
+  "status": "Not Submitted",
+  "before": "Roof finishes / plaster",
+  "remarks": ""
+ },
+ {
+  "prio": "1-URGENT",
+  "item": "Aluminium Sliding Windows & Glazing",
+  "ref": "SLIDING WINDOW",
+  "spec": "As per tender schedule",
+  "status": "Not Submitted",
+  "before": "Plaster (frames & openings)",
+  "remarks": ""
+ },
+ {
+  "prio": "1-URGENT",
+  "item": "Doors (wood / sliding / shutter / access)",
+  "ref": "DOORS",
+  "spec": "As per doors schedule",
+  "status": "Not Submitted",
+  "before": "Plaster (door frames)",
+  "remarks": ""
+ },
+ {
+  "prio": "2-NEXT",
+  "item": "Black Marble - Stairs, Treads & Risers",
+  "ref": "FF9",
+  "spec": "Black Marquina, polished, tread 30 / riser 20 mm",
+  "status": "Not Submitted",
+  "before": "Stair finishing",
+  "remarks": "Shop dwg R-SH-JA-ARCH-005-R01 ready"
+ },
+ {
+  "prio": "2-NEXT",
+  "item": "Porcelain Tiles 60x60",
+  "ref": "FF7 / PORCELAINE",
+  "spec": "Light grey porcelain 60x60",
+  "status": "Not Submitted",
+  "before": "Floor tiling",
+  "remarks": ""
+ },
+ {
+  "prio": "2-NEXT",
+  "item": "Granite Tiles (entrances / external)",
+  "ref": "Granite tiles",
+  "spec": "As per tender",
+  "status": "Not Submitted",
+  "before": "External finishes",
+  "remarks": ""
+ },
+ {
+  "prio": "2-NEXT",
+  "item": "Interlock Tiles (external)",
+  "ref": "Interlock tiles",
+  "spec": "As per tender",
+  "status": "Not Submitted",
+  "before": "External works",
+  "remarks": ""
+ },
+ {
+  "prio": "3-FINISHING",
+  "item": "Glass Railing & SS Handrail",
+  "ref": "Glass handrail",
+  "spec": "6+6 laminated glass, SS316 D50.8 posts & handrail, H 0.95",
+  "status": "Not Submitted",
+  "before": "Final finishing",
+  "remarks": "Shop dwg 006-R00 ready - RFQ to suppliers"
+ },
+ {
+  "prio": "3-FINISHING",
+  "item": "Glass Partitions & Glass Doors",
+  "ref": "Glass partition / Glass door",
+  "spec": "Tempered glass",
+  "status": "Not Submitted",
+  "before": "Final finishing",
+  "remarks": ""
+ },
+ {
+  "prio": "3-FINISHING",
+  "item": "Facade Wooden Louvers",
+  "ref": "Wooden Louvers",
+  "spec": "As per tender",
+  "status": "Not Submitted",
+  "before": "Facade finishing",
+  "remarks": ""
+ },
+ {
+  "prio": "3-FINISHING",
+  "item": "Kitchen Cabinets",
+  "ref": "Kitchen",
+  "spec": "As per kitchen layout",
+  "status": "Not Submitted",
+  "before": "Kitchen tiling (6-8 weeks fabrication)",
+  "remarks": "Order early"
+ },
+ {
+  "prio": "3-FINISHING",
+  "item": "Sanitary Ware & Mixers / Vanities / Mirrors",
+  "ref": "KITCHEN & BATHROOM",
+  "spec": "As per tender",
+  "status": "Not Submitted",
+  "before": "Toilet wall tiling (outlet positions)",
+  "remarks": ""
+ },
+ {
+  "prio": "3-FINISHING",
+  "item": "Marble / Quartz Countertops",
+  "ref": "-",
+  "spec": "Kitchen & vanity tops",
+  "status": "Not Submitted",
+  "before": "After cabinets installed",
+  "remarks": ""
+ }
+]
