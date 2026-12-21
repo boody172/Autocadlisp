@@ -232,7 +232,10 @@ def sb(x, y, r, k):
     m.add_circle((x - SX, y - SY), r, dxfattribs=sca)
     t = m.add_text(str(k), height=r * 1.15, dxfattribs=sna); t.set_placement((x - SX, y - SY), align=TA.MIDDLE_CENTER)
 oldc = [3.347, 3.077, 2.769, 2.493, 2.234]
-for k in range(1, 6): sb(oldc[k - 1] - SHIFT, lev(k) + 0.108, 0.118, k)
+# step numbers 1-5 of the cut flight: r 0.10, sitting above the glass spigots, clear of the glass joint (x1.625),
+# the nosing line and the glass edge (x1.123) -> no line passes through any number
+for k, (x, y) in enumerate([(2.215, 0.835), (1.917, 1.005), (1.74, 1.175), (1.333, 1.345)], 1): sb(x, y, 0.10, k)
+sb(1.02, 1.50, 0.09, 5)
 sb(0.62, lev(6) + 0.107, 0.103, 6); sb(0.30, lev(7) + 0.06, 0.09, 7)
 for k in range(8, 14): sb(0.97 if k % 2 == 0 else 0.112, lev(k) - 0.01, 0.112, k)
 sb(0.119, 2.938, 0.112, 14)
@@ -247,6 +250,63 @@ for e in m.query('HATCH'):
              (0.82, 1.05), (2.013, 0.35)]
         e.paths.clear(); e.paths.add_polyline_path([(x - SX, y - SY) for x, y in P], is_closed=True)
         log.append('hatch')
+# ---- circled-zone cleanup: glass balustrade of the shifted flight, no stray / duplicate lines
+H = lambda h: d.entitydb.get(h)
+for h in ('34856', '34857',          # old glass joint, not moved -> floats over the cabinet
+          '34853', '34855',          # exact duplicates of 34851 / 34854
+          '2EF6C', '33AC2',          # glass edge of the removed GF landing (+1.98) -> nothing under it now
+          '2DF26',                   # 0.32 tread dim drawn twice (kept the one under the floor)
+          '2DF2F',                   # riser 0.17 repeated on step 2 (kept on step 1) - its text sat on the 0.20
+          '2DF18',                   # waist 0.20 written over steps 2-4 (same slab 0.20 is dimensioned under winder 6)
+          '34BFD'):                  # 0.138 under number 1: text over floor & nosing; same detail kept at the F.F start (0.138)
+    e = H(h)
+    if e is not None and e.is_alive: m.delete_entity(e); log.append('clean ' + h)
+e = H('2DEF5')                        # first riser 0.17: lift its text clear of the floor line
+if e is not None and e.is_alive:
+    for be in d.blocks.get(e.dxf.geometry):
+        if be.dxftype() in ('MTEXT', 'TEXT'):
+            p0 = be.dxf.insert; be.dxf.insert = (p0.x, p0.y + 0.13, 0)
+            if be.dxftype() == 'TEXT' and be.dxf.hasattr('align_point'): q = be.dxf.align_point; be.dxf.align_point = (q.x, q.y + 0.13, 0)
+    t0 = e.dxf.text_midpoint; e.dxf.text_midpoint = (t0.x, t0.y + 0.13, 0)
+e = H('2EF6E')                        # glass top line: follow the shifted flight, from glass edge x1.123 to the end post
+if e is not None and e.is_alive:
+    gt = lambda x: 1.33 + 0.761 - (x - 1.15) * (0.72 / 1.23)
+    e.dxf.start = (1.123 - SX, gt(1.123) - SY, 0); e.dxf.end = (2.36 - SX, gt(2.36) - SY, 0); log.append('glass top')
+
+def move_hdim(h, newY, origY=None):
+    """horizontal dim: put its dimension line at local Y newY (ext. lines follow); origY = new local Y of both origins"""
+    e = H(h)
+    if e is None or not e.is_alive: return
+    oY = e.dxf.defpoint.y; nY = newY - SY; dy = nY - oY
+    o2, o3 = e.dxf.defpoint2, e.dxf.defpoint3
+    oo = o2.y if abs(o2.y - oY) > 1e-6 else o3.y
+    no = oo if origY is None else origY - SY
+    sg = 1 if nY > no else -1
+    for be in d.blocks.get(e.dxf.geometry):
+        t = be.dxftype()
+        if t == 'LINE':
+            a, b = be.dxf.start, be.dxf.end
+            if abs(a.y - b.y) < 1e-6: be.dxf.start = (a.x, a.y + dy, 0); be.dxf.end = (b.x, b.y + dy, 0); continue
+            near, far = (a, b) if abs(a.y - oo) < abs(b.y - oo) else (b, a)
+            exo, exe = abs(near.y - oo), abs(far.y - oY)
+            be.dxf.start = (a.x, no + sg * exo, 0); be.dxf.end = (a.x, nY + sg * exe, 0)
+        elif t in ('INSERT', 'MTEXT', 'TEXT'):
+            q = be.dxf.insert; be.dxf.insert = (q.x, q.y + dy, 0)
+        elif t == 'POINT':
+            q = be.dxf.location; be.dxf.location = (q.x, (q.y + dy) if abs(q.y - oY) < 1e-6 else no, 0)
+    e.dxf.defpoint = (e.dxf.defpoint.x, nY, 0)
+    t0 = e.dxf.text_midpoint; e.dxf.text_midpoint = (t0.x, t0.y + dy, 0)
+    e.dxf.defpoint2 = (o2.x, no if abs(o2.y - oY) > 1e-6 else o2.y, 0); e.dxf.defpoint3 = (o3.x, no if abs(o3.y - oY) > 1e-6 else o3.y, 0)
+    log.append('dim ' + h)
+# under-stair dims were written inside the slab hatch -> below the slab, readable in B/W print
+move_hdim('2DF36', -0.28, 0.35)       # 2.01 : wall face -> foot of the soffit on the slab
+move_hdim('2DFD6', -0.28, 0.35)       # 0.32 : tread of step 1
+move_hdim('2DEB4', -0.50)             # 2.52 overall
+e = H('2DF06')                        # 0.70 under the winder slab: text to the middle of its dim line
+if e is not None and e.is_alive:
+    for be in d.blocks.get(e.dxf.geometry):
+        if be.dxftype() == 'MTEXT': q = be.dxf.insert; be.dxf.insert = (q.x, q.y + 0.34, 0)
+    t0 = e.dxf.text_midpoint; e.dxf.text_midpoint = (t0.x, t0.y + 0.34, 0)
 # section side level marks of the old GF landings -> levels of the middle winder (1.47 / 2.66)
 for e in list(m):
     if e.dxf.layer not in ('G-ANNO-DIMS', '0'): continue
