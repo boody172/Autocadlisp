@@ -43,6 +43,7 @@ def fix_hatch(e):
     e.paths.paths[:] = new
     if not e.dxf.solid_fill and e.dxf.get('pattern_type', 1) == 1:
         e.dxf.pattern_type = 2   # keep the stored lines; AutoCAD re-reads predefined ones from acad.pat and mis-parses
+    if e.dxf.hasattr('pixel_size'): e.dxf.discard('pixel_size')   # group 47: AutoCAD 2023 wants 98 here
     g = e.gradient
     if g is not None and (g.kind == 0 or not e.dxf.solid_fill): e.gradient = None   # stray gradient block on pattern hatches
 def walk(layout):
