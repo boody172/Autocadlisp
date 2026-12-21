@@ -24,21 +24,24 @@ for name in [l.name for l in d.layouts if l.name not in ['Model'] + SHEETS]:
     d.layouts.delete(name)
 def fix_hatch(e):
     e.paths.paths[:] = [p for p in e.paths if not (p.path_type_flags & 8)]   # textbox islands -> drop
+    if e.dxf.get('hatch_style', 0) == 1:   # 'outer' style: keep only outer + outermost loops, then normal style (same look)
+        e.paths.paths[:] = [p for p in e.paths if p.path_type_flags & (1 | 16)]
+        e.dxf.hatch_style = 0
     for p in e.paths:
-        if isinstance(p, PolylinePath): p.path_type_flags = 3
-        else: p.path_type_flags = 1
+        p._keep = 1
+        p.path_type_flags = 3 if isinstance(p, PolylinePath) else 1
         p.source_boundary_objects = []
     e.dxf.associative = 0
     new = []
     for p in e.paths:
         if isinstance(p, PolylinePath) and not any(abs(v[2]) > 1e-12 for v in p.vertices):
-            ep = EdgePath(); ep.path_type_flags = 1
+            ep = EdgePath(); ep.path_type_flags = p._keep
             vs = [(v[0], v[1]) for v in p.vertices]
             for a, b in zip(vs, vs[1:] + vs[:1]):
                 if a != b: ep.add_line(a, b)
             new.append(ep)
         else:
-            p.path_type_flags = 3 if isinstance(p, PolylinePath) else 1
+            p.path_type_flags = p._keep | (2 if isinstance(p, PolylinePath) else 0)
             new.append(p)
     e.paths.paths[:] = new
     if not e.dxf.solid_fill and e.dxf.get('pattern_type', 1) == 1:
