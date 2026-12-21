@@ -4,10 +4,10 @@ import sys, ezdxf
 from ezdxf import bbox
 from ezdxf.entities.boundary_paths import PolylinePath, EdgePath
 src, out, layname = sys.argv[1:4]
+SHEETS = layname.split(',')            # one or more sheet layouts, comma separated
 d = ezdxf.readfile(src)
-L = d.layouts.get(layname)
 wins = []
-for v in L.query('VIEWPORT'):
+for v in [v for ln in SHEETS for v in d.layouts.get(ln).query('VIEWPORT')]:
     if v.dxf.id == 1: continue
     cx, cy, _ = v.dxf.view_center_point; h = v.dxf.view_height; w = h * v.dxf.width / v.dxf.height
     wins.append((cx - w / 2 - 0.5, cy - h / 2 - 0.5, cx + w / 2 + 0.5, cy + h / 2 + 0.5))
@@ -20,7 +20,7 @@ for e in list(msp):
     if e.dxftype() in ('OLE2FRAME', 'IMAGE', 'WIPEOUT', 'ACAD_PROXY_ENTITY') or not inside(e):
         msp.delete_entity(e); n += 1
 print('deleted model', n, 'left', len(msp))
-for name in [l.name for l in d.layouts if l.name not in ('Model', layname)]:
+for name in [l.name for l in d.layouts if l.name not in ['Model'] + SHEETS]:
     d.layouts.delete(name)
 def fix_hatch(e):
     e.paths.paths[:] = [p for p in e.paths if not (p.path_type_flags & 8)]   # textbox islands -> drop

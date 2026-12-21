@@ -1,21 +1,39 @@
-# Response to Consultant Comments – Staircase Type B
+# الرد على تعليقات الاستشاري – سلم TYPE B (نسخة درج المروحة)
 
-| Item | Value |
+> ملف شرح منفصل. **مفيش أي كلام منه جوه المخطط** `R-SH-JA-ARCH-005-R01.dxf / .pdf`.
+
+| البند | القيمة |
 |---|---|
-| Submittal | R-482-JA-SD-ARC-0055-01 (replaces -00, Code C) |
-| Drawing | R-SH-JA-ARCH-005-R01, two sheets: SH-01 Plans/Section/Schedules, SH-02 Details |
-| Date | 17-DEC-2026 |
+| التقديم الأصلي | R-482-JA-SD-ARC-0055-00 – كود C (Revise & Resubmit) – 2 NOV 2026 |
+| المخطط الجديد | R-SH-JA-ARCH-005-R01 – لوحتين: SH-01 (المساقط + القطاع + الجداول) و SH-02 (التفاصيل) |
+| التاريخ | 21-DEC-2026 |
+| الأساس | مخططك اللي فيه درج المروحة بدل البسطات في الأرضي (20 قائمة × 0.17) |
+| الصيغة | DXF بصيغة AutoCAD 2000، اتفحص (0 مشاكل) – PDF أبيض وأسود |
 
-| # | Consultant comment | Action taken in R01 | Where |
+## جدول التعليقات
+
+| # | تعليق الاستشاري | اللي اتعمل | فين في المخطط |
 |---|---|---|---|
-| 1 | Separate the staircase marble tiles shop drawing from the railing shop drawing. Railing details are to be submitted separately. | All railing items are deleted from the plans and from section E-E: posts, glass, handrail and the 0.85 railing height dims. The 3D view and the old step details are also deleted. A note added: "Railing not part of this submittal – submitted separately". | SH-01 notes 2–3 and the note box under the schedules |
-| 2 | Skirting is missing | Black Marquina marble skirting 20×100 (M2) is added: raked, with its top 0.10 above the nosing line. The adjacent lobbies get porcelain skirting 10×60 (M4). | Section E-E (red raked line on flights 14–20 and 35–40). SH-02 Det. C (section 1:5) and Det. D (elevation 1:10). |
-| 3 | Finishing material is missing | Finishes schedule M1–M6 is taken from the tender Room Finishes Schedule: stair = Black Marquina marble FF9, lobby = light grey porcelain 60×60 FF7, walls = white plastic paint, ceilings = gypsum board. Material tags are added on the plans and section. SH-02 has a legend. | SH-01 finishes schedule and M-tags. SH-02 legend. |
-| 4 | Clarify the intersection areas between floor tiles and the staircase | The marble/porcelain junction lines are drawn on the plans, with bubbles A, B, C. **A** is the start of a flight (GF +0.45 / FF +3.85): porcelain meets the face of the 1st marble riser with a 3mm black sealant joint. **B** is the top of a flight (FF +3.85 / roof +7.25): the last tread (0.32) is marble, flush with the FFL, and the porcelain starts behind it. Mid-landings are fully marble. | SH-01 plans, section bubbles. SH-02 Det. A & B (1:10). |
-| 5 | Show the minimum height between the staircase flooring and the ceiling | Headroom is dimensioned vertically from the pitch line (top of tread at the nosing): **2.27 m (governing**, under the G.F bulkhead edge), 2.34 m (under the soffit of flight 21–25), and 2.90 m (FF landing under roof ceiling C-02). All are ≥ 2.03 m (SBC 201). | Section E-E dims. SH-01 headroom check table. Note 7. |
-| – | Other corrections | Note "dimensions in millimeter" corrected to meters. Structural notes replaced with architectural notes. Status changed from TENDER to SHOP DRAWING. Rev R01. The inconsistent step detail (0.1382 vs 0.17) removed and replaced by SH-02 details. | Title block / notes |
+| 1 | افصل مخطط رخام السلم عن مخطط الدرابزين، وتفاصيل الدرابزين تتقدم لوحدها | كل حاجة تخص الدرابزين اتشالت من المسقطين ومن القطاع: الزجاج، والهاندريل، والأعمدة، و42 قاعدة عمود في القطاع، و7 أعمدة حوالين فتحة الدور الأول. كمان اتشالت أبعاد 0.85 والمنظور 3D وتفاصيل الدرج القديمة. واتكتبت ملاحظة إن الدرابزين بيتقدم لوحده | SH-01: ملاحظة 3 + المربع اللي تحت الجداول |
+| 2 | الوزرة مش موجودة | اتضافت وزرة رخام بلاك ماركينا 20×100 (M2) مايلة مع السلم، وحرفها العلوي أعلى من خط الدرج بـ 0.10. وفي الصالات وزرة بورسلين 10×60 (M4) | القطاع E-E (التاجات M2) + SH-02 تفصيلة C (قطاع 1:5) وتفصيلة D (واجهة 1:10) |
+| 3 | مواد التشطيب مش موجودة | اتعمل جدول تشطيبات M1–M6 من جدول تشطيبات المناقصة، واتحطت تاجات المواد على المساقط والقطاع، وفي مفتاح للتهشيرات في SH-02 | SH-01: جدول STAIRCASE FINISHES SCHEDULE + التاجات. SH-02: LEGEND |
+| 4 | وضّح أماكن تقابل بلاط الأرضية مع السلم | خطوط تقابل الرخام مع البورسلين اترسمت على المساقط، ومعاها الفقاعات A و B و C. **A** = أول الشاحط، وبقت عند أول درجة بعد ما الشاحط اتحرك. **B** = آخر الشاحط عند الدور الأول. **C** = آخر الشاحط عند الروف. والتفاصيل 1:10 | المساقط + القطاع (A/B/C) + SH-02 تفصيلة A و B |
+| 5 | وضّح أقل ارتفاع بين أرضية السلم والسقف | الارتفاع اتقاس رأسي من حرف الدرجة لحد أوطى حاجة فوقها، وكله أكبر من 2.03 م (الكود السعودي SBC 201): **2.81 م (الأقل)** عند درجة المروحة 8 تحت بسطة الأول +5.04 – 2.98 م عند درجات المروحة 6-7 – 3.03 م على الشاحط 1-5 تحت بطنية شاحط 21-25 – 2.90 م عند بسطة الأول تحت سقف الروف | القطاع E-E (أبعاد HEADROOM) + جدول HEADROOM CHECK + ملاحظة 7 |
 
-## Points needing the consultant's confirmation
-1. The tender stair section says "GRANITE TREAD/RISER 4CM", but the Room Finishes Schedule says BLACK MARBLE (FF9). The shop drawing follows the schedule (black Marquina marble).
-2. The finish zone on treads is 32mm, fixed by the structural step levels (first structural riser 0.138). This means adhesive bed, not mortar + sand.
-3. The upper roof (+10.85 in the tender) is not shown in the stair SD. Headroom at the roof flight (35–40) is to be confirmed on the arch sections.
+## تصليحات تانية اتعملت عشان الرسمة تبقى واضحة (من غير ما يضيع أي تفصيلة)
+- البعد 0.17 عند أول درجة اتشال، عشان فقاعة A تبقى في مكان فاضي. القائمة 0.17 مكتوبة في ملاحظة 5، ومتبينة في تفصيلة A بمقياس 1:10.
+- في القطاع، عند الشاحط الجانبي في الدور الأول، رقم 0.138 كان راكب على رقم 0.17، ورقم 0.17 تاني كان راكب على الدرجة 32. اتشالوا الاتنين، وفضلت القائمة 0.17 مكتوبة مرة واحدة. ونفس الـ 0.138 لسه متبيّنة عند الدرجة 15 والدرجة 40.
+- عنوان اللوحة الكبير كان طالع فوق تفصيلة A في SH-02، فاتشال من هناك.
+- أسهم الكلام في تفصيلة D كانت بتقطع في بعض. اتنقل الكلام جنب الحاجة اللي بيشاور عليها، والبعد 0.10 بقى مكتوب في اسم وزرة البورسلين.
+- اتغير الختم: R01 – SHOP DRAWING – 21 DEC 2026.
+
+## حاجات محتاجة تأكيد الاستشاري
+1. قطاع المناقصة مكتوب فيه جرانيت 4 سم، لكن جدول التشطيبات مكتوب فيه رخام أسود (FF9). المخطط ماشي على جدول التشطيبات.
+2. الارتفاع تحت سقف الروف العلوي، عند شاحط 35-40، مش موجود في المخطط. لسه هيتأكد من قطاعات المعماري (TBC).
+3. الدرابزين هيتقدم في Submittal منفصل.
+
+## حاجات سبتها زي ما هي (والسبب)
+- خطوط الأسهم (leaders) بتاعة فقاعتين B و C طويلة، وبتعدّي على خط الباب في القطاع. ده مكانها من الـ R01 اللي فات. لو حابب أقرّبها قولّي.
+- البعد 0.17 عند الدرجة 16 قريب من خط القائمة، وده زي الرسمة الأصلية.
+
+> ملحوظة: الملف ده بيحل مكان R01 القديم اللي كان معمول على تصميم البسطات. النسخة القديمة لسه موجودة في سجل git.
