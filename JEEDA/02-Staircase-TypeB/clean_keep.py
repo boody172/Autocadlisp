@@ -41,6 +41,8 @@ def fix_hatch(e):
             p.path_type_flags = 3 if isinstance(p, PolylinePath) else 1
             new.append(p)
     e.paths.paths[:] = new
+    if not e.dxf.solid_fill and e.dxf.get('pattern_type', 1) == 1:
+        e.dxf.pattern_type = 2   # keep the stored lines; AutoCAD re-reads predefined ones from acad.pat and mis-parses
     g = e.gradient
     if g is not None and (g.kind == 0 or not e.dxf.solid_fill): e.gradient = None   # stray gradient block on pattern hatches
 def walk(layout):
