@@ -1,0 +1,95 @@
+"""Clean a LibreDWG-born DXF for AutoCAD: keep one sheet + model areas its viewports show, keep dims/blocks,
+repair hatches, drop OLE/IMAGE/proxies/xdata."""
+import sys, ezdxf
+from ezdxf import bbox
+from ezdxf.entities.boundary_paths import PolylinePath, EdgePath
+src, out, layname = sys.argv[1:4]
+d = ezdxf.readfile(src)
+L = d.layouts.get(layname)
+wins = []
+for v in L.query('VIEWPORT'):
+    if v.dxf.id == 1: continue
+    cx, cy, _ = v.dxf.view_center_point; h = v.dxf.view_height; w = h * v.dxf.width / v.dxf.height
+    wins.append((cx - w / 2 - 0.5, cy - h / 2 - 0.5, cx + w / 2 + 0.5, cy + h / 2 + 0.5))
+def inside(e):
+    try: b = bbox.extents([e], fast=True)
+    except Exception: return False
+    return b.has_data and any(not (b.extmax.x < x0 or b.extmin.x > x1 or b.extmax.y < y0 or b.extmin.y > y1) for x0, y0, x1, y1 in wins)
+msp = d.modelspace(); n = 0
+for e in list(msp):
+    if e.dxftype() in ('OLE2FRAME', 'IMAGE', 'WIPEOUT', 'ACAD_PROXY_ENTITY') or not inside(e):
+        msp.delete_entity(e); n += 1
+print('deleted model', n, 'left', len(msp))
+for name in [l.name for l in d.layouts if l.name not in ('Model', layname)]:
+    d.layouts.delete(name)
+def fix_hatch(e):
+    e.paths.paths[:] = [p for p in e.paths if not (p.path_type_flags & 8)]   # textbox islands -> drop
+    for p in e.paths:
+        if isinstance(p, PolylinePath): p.path_type_flags = 3
+        else: p.path_type_flags = 1
+        p.source_boundary_objects = []
+    e.dxf.associative = 0
+    new = []
+    for p in e.paths:
+        if isinstance(p, PolylinePath) and not any(abs(v[2]) > 1e-12 for v in p.vertices):
+            ep = EdgePath(); ep.path_type_flags = 1
+            vs = [(v[0], v[1]) for v in p.vertices]
+            for a, b in zip(vs, vs[1:] + vs[:1]):
+                if a != b: ep.add_line(a, b)
+            new.append(ep)
+        else:
+            p.path_type_flags = 3 if isinstance(p, PolylinePath) else 1
+            new.append(p)
+    e.paths.paths[:] = new
+    if e.has_gradient_data: pass
+    else: e.gradient = None
+def walk(layout):
+    c = 0
+    for e in list(layout):
+        if e.dxftype() in ('OLE2FRAME', 'IMAGE', 'WIPEOUT', 'ACAD_PROXY_ENTITY'):
+            layout.delete_entity(e); continue
+        if e.dxftype() == 'MLINE':
+            for v in e.virtual_entities(): layout.add_entity(v)
+            layout.delete_entity(e); continue
+        if e.dxftype() == 'HATCH': fix_hatch(e); c += 1
+        e.xdata = None
+        if e.has_extension_dict: e.discard_extension_dict()
+    return c
+h = sum(walk(b) for b in d.blocks)
+print('hatches fixed', h)
+for name in list(d.appids.entries.keys()) if hasattr(d.appids, 'entries') else []: pass
+nb = len(d.blocks)
+keep = set(); todo = []
+for lay in d.layouts: todo.extend(lay)
+for ds in d.dimstyles:
+    for a in ('dimblk', 'dimblk1', 'dimblk2', 'dimldrblk'):
+        for nm in (ds.dxf.get(a), ):
+            if nm and nm in d.blocks: keep.add(nm); todo.extend(d.blocks.get(nm))
+        hd = ds.dxf.get(a + '_handle')
+        if hd and hd in d.entitydb:
+            br = d.entitydb[hd]
+            nm = br.dxf.get('name')
+            if nm and nm in d.blocks: keep.add(nm); todo.extend(d.blocks.get(nm))
+for e in [x for lay in d.layouts for x in lay if x.dxftype() in ('DIMENSION', 'LEADER')]:
+    try:
+        ov = e.override()
+        for a in ('dimblk', 'dimblk1', 'dimblk2', 'dimldrblk'):
+            nm = ov.get(a)
+            if nm and nm in d.blocks: keep.add(nm)
+    except Exception: pass
+while todo:
+    e = todo.pop()
+    nm = None
+    if e.dxftype() == 'INSERT': nm = e.dxf.name
+    elif e.dxftype() == 'DIMENSION': nm = e.dxf.get('geometry')
+    if nm and nm not in keep and nm in d.blocks:
+        keep.add(nm); todo.extend(d.blocks.get(nm))
+for b in list(d.blocks):
+    nm = b.name
+    if nm in keep or b.is_any_layout or nm.startswith('_') or not b.block_record_handle: continue
+    if nm.upper().startswith('*') and not (nm.upper().startswith('*D') or nm.upper().startswith('*U') or nm.upper().startswith('*X')): continue
+    try: d.blocks.delete_block(nm, safe=False)
+    except Exception as ex: print('keep', nm, ex)
+print('blocks', nb, '->', len(d.blocks))
+a = d.audit(); print('audit', len(a.errors), len(a.fixes))
+d.saveas(out)
