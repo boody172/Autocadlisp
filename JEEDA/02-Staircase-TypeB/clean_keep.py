@@ -41,8 +41,8 @@ def fix_hatch(e):
             p.path_type_flags = 3 if isinstance(p, PolylinePath) else 1
             new.append(p)
     e.paths.paths[:] = new
-    if e.has_gradient_data: pass
-    else: e.gradient = None
+    g = e.gradient
+    if g is not None and (g.kind == 0 or not e.dxf.solid_fill): e.gradient = None   # stray gradient block on pattern hatches
 def walk(layout):
     c = 0
     for e in list(layout):
