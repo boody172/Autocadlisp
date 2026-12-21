@@ -94,5 +94,32 @@ for b in list(d.blocks):
     try: d.blocks.delete_block(nm, safe=False)
     except Exception as ex: print('keep', nm, ex)
 print('blocks', nb, '->', len(d.blocks))
+# OBJECTS: keep only what a brand-new ezdxf document has (always opens in AutoCAD)
+WL = {'DICTIONARY', 'LAYOUT', 'MATERIAL', 'MLINESTYLE', 'ACDBDICTIONARYWDFLT', 'ACDBPLACEHOLDER', 'DICTIONARYVAR', 'MLEADERSTYLE'}
+dead = set()
+for o in list(d.objects):
+    if o.dxftype() not in WL:
+        dead.add(o.dxf.handle)
+for h in dead:
+    o = d.entitydb.get(h)
+    if o is not None and o.is_alive: d.objects.delete_entity(o)
+for o in list(d.objects):
+    if o.dxftype() in ('DICTIONARY', 'ACDBDICTIONARYWDFLT'):
+        for k, v in list(o.items()):
+            hv = v if isinstance(v, str) else getattr(getattr(v, 'dxf', None), 'handle', None)
+            if hv in dead or (v is not None and not isinstance(v, str) and not v.is_alive): o.discard(k)
+rootd = d.rootdict
+for k in list(rootd.keys()):
+    v = rootd.get(k)
+    if v is None or (hasattr(v, 'is_alive') and not v.is_alive): rootd.discard(k)
+print('objects removed', len(dead))
+nr = 0
+for e in list(d.entitydb.values()):
+    if e.is_alive and e.reactors:
+        alive = [h for h in e.reactors.get() if (o := d.entitydb.get(h)) is not None and o.is_alive and o.dxftype() in WL]
+        if len(alive) != len(e.reactors.get()): e.set_reactors(alive); nr += 1
+print('reactor lists cleaned', nr)
 a = d.audit(); print('audit', len(a.errors), len(a.fixes))
+d.classes.classes.clear(); d.classes.add_required_classes("AC1015")   # fresh CLASSES like a new file
+d.dxfversion = "AC1015"   # AutoCAD 2000 DXF: opens in every version since 2000
 d.saveas(out)
