@@ -13,7 +13,7 @@ for name in ('A-SECT-LINE', 'A-SECT-PATT', 'A-SECT-TEXT', 'A-SECT-DIMS', 'A-SECT
 STY = 'LND-ARIAL'
 if STY not in d.styles: d.styles.new(STY, dxfattribs={'font': 'arial.ttf', 'height': 0, 'width': 1.0})
 HP = {'marble': ('ANSI37', float(HS.get('marble', 0.06))), 'mortar': ('AR-SAND', float(HS.get('mortar', 0.014))),
-      'conc': ('AR-CONC', float(HS.get('conc', 0.02))), 'wall': ('ANSI31', float(HS.get('wall', 0.05)))}
+      'conc': ('AR-CONC', float(HS.get('conc', 0.02))), 'wall': ('ANSI31', float(HS.get('wall', 0.05))), 'skirt': ('ANSI32', float(HS.get('skirt', 0.08)))}
 
 def dimstyle(k):
     name = 'LND-%d' % k
@@ -27,10 +27,10 @@ def dimstyle(k):
     return name
 
 class Sheet:
-    def __init__(s, ox, oy, k):
-        s.ox, s.oy, s.k = ox, oy, k
+    def __init__(s, ox, oy, k, sx=1):
+        s.ox, s.oy, s.k, s.sx = ox, oy, k, sx
         s.th = 0.0025 * k; s.ds = dimstyle(k); s.ents = []
-    def P(s, u, z): return (s.ox + u, s.oy + z)
+    def P(s, u, z): return (s.ox + s.sx * u, s.oy + z)
     def add(s, e): s.ents.append(e); return e
     def pl(s, pts, closed=False, lay='A-SECT-LINE', w=0):
         e = m.add_lwpolyline([s.P(*p) for p in pts], close=closed, dxfattribs={'layer': lay})
@@ -94,11 +94,14 @@ def section(S, L, joints, lev, levels):
     W, ZT, ZB, UE = 0.20, 0.30, -0.75, L + 0.58
     # wall + skirting
     S.rect('wall', -W, ZB, 0, ZT); S.zig((-W, ZT), (0, ZT)); S.zig((-W, ZB), (0, ZB))
-    S.rect('marble', 0, 0, 0.02, 0.10)
     # concrete (landing slab + two steps), cut by break lines
     S.fill('conc', [(0, -0.06), (L - 0.02, -0.06), (L - 0.02, -0.23), (L + 0.27, -0.23), (L + 0.27, -0.40),
                     (UE, -0.40), (UE, ZB), (0, ZB)])
     S.zig((UE, -0.40), (UE, ZB)); S.zig((0, ZB), (UE, ZB))
+    pitch = 0.17 / 0.29
+    S.fill('skirt', [(0, 0), (L, 0), (L, -0.17), (L + 0.29, -0.17), (L + 0.29, -0.34), (UE, -0.34),
+                     (UE, 0.10 - (UE - L) * pitch), (L, 0.10), (0, 0.10)])
+    S.zig((UE, -0.34), (UE, 0.10 - (UE - L) * pitch))
     # mortar beds
     S.rect('mortar', 0, -0.06, L - 0.02, -0.03); S.rect('mortar', L - 0.02, -0.23, L + 0.27, -0.20)
     S.rect('mortar', L + 0.27, -0.40, UE, -0.37)
@@ -111,27 +114,27 @@ def section(S, L, joints, lev, levels):
     S.rect('marble', L + 0.27, -0.34, L + 0.29, -0.20); S.rect('marble', L + 0.27, -0.37, UE, -0.34)
     # dimensions: tiles + strip (z .17), landing (z .32), risers (right)
     pts = xs + [L]
-    for a, b in zip(pts[:-1], pts[1:]): S.dim((a, 0), (b, 0), (0, 0.17), text=fmt(b - a))
-    S.dim((0, 0), (L, 0), (0, 0.32), text=fmt(L))
+    for a, b in zip(pts[:-1], pts[1:]): S.dim((a, 0), (b, 0), (0, 0.26), text=fmt(b - a))
+    S.dim((0, 0), (L, 0), (0, 0.41), text=fmt(L))
     S.dim((L, 0), (L + 0.29, -0.17), (UE + 0.10, 0), vertical=True, text='0.17')
     S.dim((L + 0.29, -0.17), (UE, -0.34), (UE + 0.10, 0), vertical=True, text='0.17')
     # levels
-    uc = (joints[1] + L - 0.32) / 2
-    S.level(uc, 0, lev)
+    S.level(L + 0.45, 0, lev)
     # tags (numbers = KEY)
-    S.tag(1, (joints[0] + joints[1]) / 2, 0.075, (joints[0] + joints[1]) / 2, 0)
-    S.tag(2, L - 0.22, 0.075, L - 0.22, 0)
-    S.tag(3, 0.12, 0.075, 0.02, 0.06)
-    S.tag(4, L + 0.145, -0.075, L + 0.145, -0.17)
-    S.tag(5, L + 0.37, -0.255, L + 0.29, -0.255)
-    S.tag(6, L + 0.48, -0.255, L + 0.48, -0.385)
+    t1 = (joints[0] + joints[1]) / 2
+    S.tag(1, t1, 0.165, t1, -0.015)
+    S.tag(2, L - 0.22, 0.165, L - 0.22, -0.015)
+    S.tag(3, 0.12, 0.165, 0.12, 0.05)
+    S.tag(4, L + 0.145, 0.085, L + 0.145, -0.185)
+    S.tag(5, L + 0.30, 0.085, L + 0.28, -0.27)
+    S.tag(6, UE + 0.22, -0.385, UE - 0.04, -0.385)
     S.tag(7, UE + 0.12, -0.58, UE - 0.10, -0.58)
     S.tag(8, -W - 0.10, -0.30, -0.10, -0.30)
     return S
 
 # ---------------- sections ----------------
-SF = section(Sheet(-124.0, -122.0, 15), 1.15, [0.265, 0.565], '+1.98', None)
-SG = section(Sheet(-121.0, -122.0, 15), 1.14, [0.26, 0.56], '+2.83', None)
+SF = section(Sheet(-122.0, -122.0, 15, -1), 1.15, [0.265, 0.565], '+1.98', None)
+SG = section(Sheet(-119.0, -122.0, 15, -1), 1.14, [0.26, 0.56], '+2.83', None)
 
 # ---------------- nosing detail 1:5 (landing +1.98, same build-up on +2.83) ----------------
 D = Sheet(-118.0, -122.0, 5); L = 1.15; a0, a1, zb = L - 0.36, L + 0.15, -0.30
@@ -156,7 +159,8 @@ K = Sheet(-115.0, -122.0, 15)
 KEY = [(1, 'marble', 'MARBLE TILES 30x60 cm, 30 mm (M1)'),
        (2, 'marble', 'MARBLE NOSING STRIP 32 cm, 30 mm (M1)'),
        (None, None, 'WITH 3 ANTI-SLIP GROOVES'),
-       (3, 'marble', 'MARBLE SKIRTING 20x100 mm (M2)'),
+       (3, 'skirt', 'MARBLE SKIRTING 20 mm (M2), SEEN BEYOND'),
+       (None, None, 'RAKED, TOP 0.10 ABOVE STEP LINE'),
        (4, 'marble', 'MARBLE TREAD 30 mm (M1)'),
        (5, 'marble', 'MARBLE RISER 20 mm (M1)'),
        (6, 'mortar', 'CEMENT MORTAR 30 mm'),
@@ -186,11 +190,19 @@ def mark(cx, cy, horiz_cut, view, letter, lpos):
     t = m.add_text(letter, dxfattribs={'layer': 'A-SECT-MARK', 'style': STY, 'height': h})
     t.set_placement(lpos, align=TA.MIDDLE_CENTER); MK.append(t)
 yF = -114.45
-mark(-123.845, yF, True, (0, 1), 'F', (-123.845, yF - 0.17))
-mark(-121.575, yF, True, (0, 1), 'F', (-121.575, yF - 0.17))
+mark(-123.845, yF, True, (0, -1), 'F', (-123.845, yF + 0.17))
+mark(-121.575, yF, True, (0, -1), 'F', (-121.575, yF + 0.17))
 xG = -122.95
-mark(xG, -110.865, False, (1, 0), 'G', (xG - 0.15, -110.865))
-mark(xG, -115.05, False, (1, 0), 'G', (xG - 0.15, -115.05))
+mark(xG, -110.865, False, (-1, 0), 'G', (xG + 0.15, -110.865))
+mark(xG, -115.05, False, (-1, 0), 'G', (xG + 0.15, -115.05))
+# marble skirting (M2) on plan: 20 mm band on the wall faces of the GF flights and landings
+SK = [[(-119.98, -114.705), (-123.44, -114.705), (-123.44, -111.23), (-120.85, -111.23)]]
+for pts in SK:
+    e = m.add_lwpolyline(pts, dxfattribs={'layer': 'A-SECT-MARK'}); e.dxf.const_width = 0.02
+t = m.add_text('MARBLE SKIRTING (M2)', dxfattribs={'layer': 'A-SECT-MARK', 'style': STY, 'height': 0.09})
+t.set_placement((-122.62, -110.72), align=TA.MIDDLE_LEFT)
+m.add_lwpolyline([(-122.65, -110.72), (-122.72, -110.72), (-122.72, -111.23)], dxfattribs={'layer': 'A-SECT-MARK'})
+m.add_circle((-122.72, -111.23), 0.012, dxfattribs={'layer': 'A-SECT-MARK'})
 
 # ---------------- title block copy (model) for the new sheet ----------------
 src_l = d.layouts.get('con dim stairse')
