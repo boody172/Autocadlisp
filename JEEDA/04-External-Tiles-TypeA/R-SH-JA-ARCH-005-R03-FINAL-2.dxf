@@ -445,7 +445,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461397.1586226854
+2461397.1719907406
   9
 $TDUCREATE
  40
@@ -453,7 +453,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461397.1586226854
+2461397.1719907406
   9
 $TDUUPDATE
  40
@@ -505,7 +505,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-7B16
+7C43
   9
 $SURFTAB1
  70
@@ -881,7 +881,7 @@ $FINGERPRINTGUID
   9
 $VERSIONGUID
   2
-{65CD34FB-A973-4A2E-9757-81876A34AA7C}
+{2282FA9D-D4F9-4314-805C-9176635A1AF1}
   9
 $EXTNAMES
 290
@@ -2263,7 +2263,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-54
+55
   0
 LAYER
   5
@@ -3898,6 +3898,28 @@ X-OFF-SHEET
 1
  62
 8
+  6
+Continuous
+370
+-3
+390
+13
+  0
+LAYER
+  5
+78D0
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+A-TILE-JOINT
+ 70
+0
+ 62
+7
   6
 Continuous
 370
@@ -21061,7 +21083,7 @@ AR
   0
 IMAGE
   5
-79ED
+7B1A
 330
 30F
 100
@@ -21097,7 +21119,7 @@ AcDbRasterImage
  23
 147.0
 340
-79EC
+7B19
  70
 3
 280
@@ -21123,7 +21145,7 @@ AcDbRasterImage
   0
 IMAGE
   5
-79F0
+7B1D
 330
 30F
 100
@@ -21159,7 +21181,7 @@ AcDbRasterImage
  23
 169.0
 340
-79EF
+7B1C
  70
 3
 280
@@ -21185,7 +21207,7 @@ AcDbRasterImage
   0
 IMAGE
   5
-79F3
+7B20
 330
 30F
 100
@@ -21221,7 +21243,7 @@ AcDbRasterImage
  23
 225.0
 340
-79F2
+7B1F
  70
 3
 280
@@ -228635,6 +228657,498 @@ ROMANC
 100
 AcDbText
   0
+LWPOLYLINE
+  5
+78D1
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-21.391
+ 20
+14.901
+ 10
+-21.391
+ 20
+20.631
+  0
+LWPOLYLINE
+  5
+78D2
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-24.816
+ 20
+17.678
+ 10
+-18.266
+ 20
+17.678
+  0
+LWPOLYLINE
+  5
+78D3
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-20.041
+ 20
+20.631
+ 10
+-18.266
+ 20
+20.631
+  0
+LWPOLYLINE
+  5
+78D4
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-20.041
+ 20
+23.731
+ 10
+-18.266
+ 20
+23.731
+  0
+LWPOLYLINE
+  5
+78D5
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-20.041
+ 20
+26.881
+ 10
+-18.266
+ 20
+26.881
+  0
+LWPOLYLINE
+  5
+78D6
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-20.041
+ 20
+30.031
+ 10
+-18.266
+ 20
+30.031
+  0
+LWPOLYLINE
+  5
+78D7
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-20.041
+ 20
+33.181
+ 10
+-18.266
+ 20
+33.181
+  0
+LWPOLYLINE
+  5
+78D8
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-20.041
+ 20
+36.626
+ 10
+-18.266
+ 20
+36.626
+  0
+LWPOLYLINE
+  5
+78D9
+330
+17
+100
+AcDbEntity
+  8
+A-TILE-JOINT
+ 62
+7
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 43
+0.07
+ 10
+-20.941
+ 20
+36.626
+ 10
+-20.941
+ 20
+39.451
+  0
+CIRCLE
+  5
+78DA
+330
+17
+100
+AcDbEntity
+  8
+0
+ 62
+7
+100
+AcDbCircle
+ 10
+-22.71
+ 20
+18.97
+ 30
+0.0
+ 40
+0.3
+  0
+TEXT
+  5
+78DB
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+-22.71
+ 20
+18.97
+ 30
+0.0
+ 40
+0.26
+  1
+4
+  7
+ROMANC
+ 72
+1
+ 11
+-22.71
+ 21
+18.97
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+78DC
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+-22.71
+ 20
+18.61
+ 30
+0.0
+ 40
+0.14
+  1
+TYP.
+  7
+ROMANC
+ 72
+1
+ 11
+-22.71
+ 21
+18.61
+ 31
+0.0
+100
+AcDbText
+ 73
+3
+  0
+LINE
+  5
+78DD
+330
+17
+100
+AcDbEntity
+  8
+0
+ 62
+7
+100
+AcDbLine
+ 10
+-22.412755065126927
+ 20
+19.010564130611943
+ 30
+0.0
+ 11
+-21.391
+ 21
+19.15
+ 31
+0.0
+  0
+CIRCLE
+  5
+78DE
+330
+17
+100
+AcDbEntity
+  8
+0
+ 62
+7
+100
+AcDbCircle
+ 10
+-19.27
+ 20
+31.54
+ 30
+0.0
+ 40
+0.3
+  0
+TEXT
+  5
+78DF
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+-19.27
+ 20
+31.54
+ 30
+0.0
+ 40
+0.26
+  1
+5
+  7
+ROMANC
+ 72
+1
+ 11
+-19.27
+ 21
+31.54
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+78E0
+330
+17
+100
+AcDbEntity
+  8
+0
+100
+AcDbText
+ 10
+-19.27
+ 20
+31.18
+ 30
+0.0
+ 40
+0.14
+  1
+TYP.
+  7
+ROMANC
+ 72
+1
+ 11
+-19.27
+ 21
+31.18
+ 31
+0.0
+100
+AcDbText
+ 73
+3
+  0
+LINE
+  5
+78E1
+330
+17
+100
+AcDbEntity
+  8
+0
+ 62
+7
+100
+AcDbLine
+ 10
+-19.563741581488745
+ 20
+31.600958045445136
+ 30
+0.0
+ 11
+-20.041
+ 21
+31.7
+ 31
+0.0
+  0
 VIEWPORT
   5
 3FE
@@ -232939,7 +233453,7 @@ AR
   0
 IMAGE
   5
-79F5
+7B22
 330
 3FA
 100
@@ -232975,7 +233489,7 @@ AcDbRasterImage
  23
 147.0
 340
-79EC
+7B19
  70
 3
 280
@@ -233001,7 +233515,7 @@ AcDbRasterImage
   0
 IMAGE
   5
-79F7
+7B24
 330
 3FA
 100
@@ -233037,7 +233551,7 @@ AcDbRasterImage
  23
 169.0
 340
-79EF
+7B1C
  70
 3
 280
@@ -233063,7 +233577,7 @@ AcDbRasterImage
   0
 IMAGE
   5
-79F9
+7B26
 330
 3FA
 100
@@ -233099,7 +233613,7 @@ AcDbRasterImage
  23
 225.0
 340
-79F2
+7B1F
  70
 3
 280
@@ -233205,7 +233719,7 @@ EZDXF_META
   3
 ACAD_IMAGE_VARS
 350
-79EB
+7B18
   0
 DICTIONARY
   5
@@ -234767,15 +235281,15 @@ AcDbDictionary
   3
 LOGO_DEVELOPER.png
 350
-79EC
+7B19
   3
 LOGO_CONSULTANT.png
 350
-79EF
+7B1C
   3
 LOGO_CONTRACTOR.png
 350
-79F2
+7B1F
   0
 LAYOUT
   5
@@ -234915,7 +235429,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-22T03:48:25.154535+00:00
+1.4.5 @ 2026-12-22T04:07:40.244747+00:00
   0
 DICTIONARY
   5
@@ -236235,7 +236749,7 @@ DictionaryVariables
   0
 RASTERVARIABLES
   5
-79EB
+7B18
 102
 {ACAD_REACTORS
 330
@@ -236257,7 +236771,7 @@ AcDbRasterVariables
   0
 IMAGEDEF
   5
-79EC
+7B19
 330
 3F0
 100
@@ -236281,7 +236795,7 @@ LOGO_DEVELOPER.png
   0
 IMAGEDEF
   5
-79EF
+7B1C
 330
 3F0
 100
@@ -236305,7 +236819,7 @@ LOGO_CONSULTANT.png
   0
 IMAGEDEF
   5
-79F2
+7B1F
 330
 3F0
 100
