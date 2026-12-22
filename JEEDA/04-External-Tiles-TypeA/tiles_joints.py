@@ -36,4 +36,7 @@ def callout(n, c, tip):
     msp.add_line((c[0] + dx * k, c[1] + dy * k), tip, dxfattribs=L)
 callout('4', (-22.71, 18.97), (-21.391, 19.15))     # movement joint
 callout('5', (-19.27, 31.54), (-20.041, 31.70))     # joint at wall + skirting
+# elevation markers (not used on this tiles sheet) removed on request
+for h in ('407B', '404E', '4160', '41B6', '404D', '415F'):
+    msp.delete_entity(db[h])
 d.saveas(out); print('ok')
