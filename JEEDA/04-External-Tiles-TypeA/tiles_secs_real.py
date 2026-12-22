@@ -125,13 +125,15 @@ ue = -24.50                               # end of cut in front yard (break)
 zt2, zb2 = 0.55, -0.53
 S2.fill('wall', [(w0, zb2), (w1, zb2), (w1, zt2)] + list(reversed(S2.zig_h(w0, w1, zt2)))[1:-1] + [(w0, zt2)])
 # interlock 10x10x6 cm (plan, confirmed by user); layers below as detail 2
+cb = pe - 0.15                            # concrete curb 15 x 30 inside the 3.00 (user confirmed)
 S2.rect('soil2', w1, -0.53, pe, -0.45)
-S2.rect('sub2', w1, -0.45, pe, -0.25)
-S2.rect('aggr', w1, -0.25, pe, -0.10)
-S2.rect('sand', w1, -0.10, pe, -0.06)
+S2.rect('sub2', w1, -0.45, cb, -0.25)
+S2.rect('sub2', cb, -0.45, pe, -0.30)
+S2.rect('aggr', w1, -0.25, cb, -0.10)
+S2.rect('sand', w1, -0.10, cb, -0.06)
 S2.rect('marble', w1, -0.06, w1 + 0.10, 0.0)          # black row (plan, hatch 453B)
-S2.rect('inter', w1 + 0.10, -0.06, pe - 0.10, 0.0)
-S2.rect('marble', pe - 0.10, -0.06, pe, 0.0)          # black row
+S2.rect('inter', w1 + 0.10, -0.06, cb, 0.0)
+S2.rect('conc', cb, -0.30, pe, 0.0)                    # curb
 S2.rect('joint', pe, -0.06, je, 0.0)                   # 1 cm joint (plan)
 # front yard start (detail 1 layers, top flush) with break line
 for key, z1, z2 in (('tile', -0.01, 0.0), ('mortar', -0.06, -0.01), ('poly', -0.062, -0.06),
@@ -139,10 +141,14 @@ for key, z1, z2 in (('tile', -0.01, 0.0), ('mortar', -0.06, -0.01), ('poly', -0.
     S2.rect(key, je if z1 >= -0.06 else pe, z1, ue, z2)
 S2.poly(S2.zig_v(ue, -0.62, 0.07))
 S2.text('BOUNDARY WALL', w1 + 0.06, 0.38)
-S2.text('FRONT YARD', (je + ue) / 2, 0.10, align=AL.BOTTOM_CENTER)
+S2.text('FRONT YARD', je + 0.05, 0.10)
 zd2 = zt2 + 0.25
 S2.dim((w0, zt2), (w1, zt2), (w0, zd2))
 S2.dim((w1, zt2), (pe, 0.0), (w0, zd2))
+S2.dim((w1, 0.0), (cb, 0.0), (w0, zd2 - 0.16))
+S2.text('CONCRETE CURB 15x30 CM', cb - 0.30, 0.20, align=AL.BOTTOM_RIGHT)
+S2.poly([(cb - 0.28, 0.20 + S2.h / 2), (cb + 0.075, 0.20 + S2.h / 2), (cb + 0.075, -0.05)])
+S2.add(msp.add_circle(S2.P(cb + 0.075, -0.05), 0.004 * S2.k, dxfattribs=OUT))
 S2.labels([('FF3 INTERLOCK 10x10x6 CM, GRAY', -0.03),
            ('BEDDING SAND 4 CM', -0.08),
            ('AGGREGATE BASE 1.5 CM', -0.175),
