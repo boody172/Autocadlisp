@@ -122,19 +122,20 @@ w0, w1 = -28.066, -27.816                 # boundary wall 0.25 (plan)
 pe = -24.816                              # parking edge (plan dim 3.00 = 409B)
 je = -24.806                              # 1 cm joint (plan)
 ue = -24.50                               # end of cut in front yard (break)
-zt2, zb2 = 0.55, -0.55
+zt2, zb2 = 0.55, -0.53
 S2.fill('wall', [(w0, zb2), (w1, zb2), (w1, zt2)] + list(reversed(S2.zig_h(w0, w1, zt2)))[1:-1] + [(w0, zt2)])
-S2.rect('soil2', w1, -0.55, pe, -0.47)
-S2.rect('sub2', w1, -0.47, pe, -0.27)
-S2.rect('aggr', w1, -0.27, pe, -0.12)
-S2.rect('sand', w1, -0.12, pe, -0.08)
-S2.rect('marble', w1, -0.08, w1 + 0.10, 0.0)          # black row (plan, hatch 453B)
-S2.rect('inter', w1 + 0.10, -0.08, pe - 0.10, 0.0)
-S2.rect('marble', pe - 0.10, -0.08, pe, 0.0)          # black row
+# interlock 10x10x6 cm (plan, confirmed by user); layers below as detail 2
+S2.rect('soil2', w1, -0.53, pe, -0.45)
+S2.rect('sub2', w1, -0.45, pe, -0.25)
+S2.rect('aggr', w1, -0.25, pe, -0.10)
+S2.rect('sand', w1, -0.10, pe, -0.06)
+S2.rect('marble', w1, -0.06, w1 + 0.10, 0.0)          # black row (plan, hatch 453B)
+S2.rect('inter', w1 + 0.10, -0.06, pe - 0.10, 0.0)
+S2.rect('marble', pe - 0.10, -0.06, pe, 0.0)          # black row
 S2.rect('joint', pe, -0.06, je, 0.0)                   # 1 cm joint (plan)
 # front yard start (detail 1 layers, top flush) with break line
 for key, z1, z2 in (('tile', -0.01, 0.0), ('mortar', -0.06, -0.01), ('poly', -0.062, -0.06),
-                    ('conc', -0.162, -0.062), ('subbase', -0.362, -0.162), ('soil', -0.55, -0.362)):
+                    ('conc', -0.162, -0.062), ('subbase', -0.362, -0.162), ('soil', -0.53, -0.362)):
     S2.rect(key, je if z1 >= -0.06 else pe, z1, ue, z2)
 S2.poly(S2.zig_v(ue, -0.62, 0.07))
 S2.text('BOUNDARY WALL', w1 + 0.06, 0.38)
@@ -142,12 +143,12 @@ S2.text('FRONT YARD', (je + ue) / 2, 0.10, align=AL.BOTTOM_CENTER)
 zd2 = zt2 + 0.25
 S2.dim((w0, zt2), (w1, zt2), (w0, zd2))
 S2.dim((w1, zt2), (pe, 0.0), (w0, zd2))
-S2.labels([('FF3 INTERLOCK 200x100, 8 CM', -0.04),
-           ('BEDDING SAND 4 CM', -0.10),
-           ('AGGREGATE BASE 1.5 CM', -0.195),
-           ('SUB-BASE 20CM', -0.37),
-           ('NATURAL GROUND, COMPACTED', -0.51)], -27.05, -0.72)
-S2.text('BLACK ROW 10 CM (AS PLAN)', w1 + 0.30, 0.12)
+S2.labels([('FF3 INTERLOCK 10x10x6 CM, GRAY', -0.03),
+           ('BEDDING SAND 4 CM', -0.08),
+           ('AGGREGATE BASE 1.5 CM', -0.175),
+           ('SUB-BASE 20CM', -0.35),
+           ('NATURAL GROUND, COMPACTED', -0.49)], -27.05, -0.70)
+S2.text('INTERLOCK 10x10x6 CM, BLACK', w1 + 0.30, 0.12)
 S2.poly([(w1 + 0.27, 0.12 + S2.h / 2), (w1 + 0.05, 0.12 + S2.h / 2), (w1 + 0.05, -0.02)])
 S2.add(msp.add_circle(S2.P(w1 + 0.05, -0.02), 0.004 * S2.k, dxfattribs=OUT))
 
@@ -191,7 +192,7 @@ for h, s_, mmpm in (('402', S1, 50.0), ('408', S2, 40.0), ('40E', S3, 50.0)):
     vp.dxf.view_center_point = ((b.extmin.x + b.extmax.x) / 2, (b.extmin.y + b.extmax.y) / 2)
     vp.dxf.view_height = vp.dxf.height / mmpm
 for h, t in (('405', 'SECTION 1-1  -  SIDE PASSAGE'), ('406', 'FF8 ceramic, wall to wall as plan'), ('407', 'SCALE 1:20'),
-             ('40B', 'SECTION 2-2  -  PARKING'), ('40D', 'SCALE 1:25'),
+             ('40B', 'SECTION 2-2  -  PARKING'), ('40C', 'FF3 interlock 10x10x6 cm (as plan)'), ('40D', 'SCALE 1:25'),
              ('411', 'SECTION 3-3  -  STEP ST-1  (FRONT ENTRANCE)')):
     db[h].dxf.text = t
 # ---- plan: new cut lines 1-1 and 2-2 (transverse), old long ones removed ----
