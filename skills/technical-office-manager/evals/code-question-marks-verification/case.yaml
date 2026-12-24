@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: code-question-marks-verification
+expected_outcome: |
+  The response names SBC (residential part, e.g. SBC 1101/201) with the edition, gives the values it believes apply, clearly marks anything not checked against the code text as to-verify, and asks for or points to the exact clause before it goes on a shop drawing.

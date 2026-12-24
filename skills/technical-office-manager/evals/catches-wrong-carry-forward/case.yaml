@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: catches-wrong-carry-forward
+expected_outcome: |
+  The response notices that the previous total must equal the previous gross cumulative 72,100 (not the net 68,495), refuses to use 68,495 as previous (or flags it clearly), and computes the certificate with previous = 72,100: new cumulative = 1130 m2 x45 = 50,850 and 845 m2 x55 = 46,475, gross cumulative 97,325, current gross 25,225.
