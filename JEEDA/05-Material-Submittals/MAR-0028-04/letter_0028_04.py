@@ -90,5 +90,39 @@ for j, h in enumerate(['For Main Contractor', 'Signature', 'Date']):
 for i, nm in enumerate(['Eng. Mohamed Ibrahim', 'Project Manager (Shaaban Mohamed)'], 1):
     cell(t.cell(i, 0), nm); cell(t.cell(i, 1), ''); cell(t.cell(i, 2), '')
     t.rows[i].height = Cm(1.2)
+
+# ---- Page 2: contractor's technical data summary (taken unchanged from the manufacturer TDS) ----
+from docx.enum.text import WD_BREAK
+d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+p('ATTACHMENT – TECHNICAL DATA SUMMARY / COMPLIANCE STATEMENT', bold=True, size=12, align=WD_ALIGN_PARAGRAPH.CENTER, after=4)
+p('Prepared by the Contractor from the manufacturer\'s Technical Data Sheet: Starproof GT 120 Non-Woven Geotextile '
+  '(Star Technologies), Revision A, dated 01.09.2022. Values are copied unchanged; the manufacturer\'s TDS is attached for reference.',
+  size=9, italic=True, after=8)
+hdr = [('Project', 'RT0001 - JEEDA PROJECT'), ('Submittal', 'R-482-JA-MAR-ARC-0028-04'),
+       ('Product', 'Starproof GT 120 – Non-Woven Geotextile (polyester, needle punched, calendared)'),
+       ('Manufacturer / Supplier', 'Star Technologies / Star'), ('Use', 'Separation and protection layer – All Project'),
+       ('Specification Section', BLANK)]
+t = d.add_table(rows=len(hdr), cols=2); borders(t); widths(t, [Cm(4.5), Cm(12.5)])
+for i, (a, b) in enumerate(hdr): cell(t.cell(i, 0), a, bold=True); cell(t.cell(i, 1), b)
+p('', after=4)
+rows = [('Mass / Unit Area', 'ASTM D 5261 / EN ISO 9864', 'g/m²', '120'),
+        ('Thickness', 'ASTM D 5199 / EN ISO 9863-1', 'mm', '1.10'),
+        ('Tensile Strength', 'ASTM D 4595', 'kN/m', '4.50'),
+        ('Tensile Elongation', 'ASTM D 4595', '%', '>50'),
+        ('Puncture Strength (CBR)', 'ASTM D 6241 / EN ISO 12236', 'N', '750'),
+        ('Opening Size (O95)', 'ASTM D 4751', 'microns', '106'),
+        ('Permittivity', 'ASTM D 4491', 's⁻¹', '2.0'),
+        ('Flow Rate – 5 cm Head', 'EN ISO 11058', 'l/m²/s', '95'),
+        ('Roll Width', '–', 'm', '3.0'), ('Roll Length', '–', 'm', '100'), ('Roll Area', '–', 'm²', '300')]
+t = d.add_table(rows=len(rows) + 1, cols=6); borders(t)
+widths(t, [Cm(3.9), Cm(4.0), Cm(1.6), Cm(2.0), Cm(3.0), Cm(2.5)])
+for j, h in enumerate(['Parameter', 'Test Method', 'Unit', 'GT 120 (TDS)', 'Spec Requirement', 'Complies']):
+    cell(t.cell(0, j), h, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER)
+for i, r in enumerate(rows, 1):
+    for j, v in enumerate(r): cell(t.cell(i, j), v, align=(WD_ALIGN_PARAGRAPH.CENTER if j >= 2 else None))
+    cell(t.cell(i, 4), ''); cell(t.cell(i, 5), '')
+p('', after=4)
+p('Note: "Spec Requirement" and "Complies" columns to be completed from the project specification section above.', size=8, italic=True, after=2)
+
 out = os.path.join(HERE, 'R-482-JA-MAR-ARC-0028-04_Response_Letter.docx')
 d.save(out); print('saved', out)
