@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: qto-missing-method-asks
+expected_outcome: |
+  The reply measures the net floor area from the drawing's dimensions (2.40 x 1.80 = 4.32 m2) and clearly labels it net, but does not silently add a waste factor: it asks for (or proposes as a labelled assumption) the waste %, tile size, and whether the door threshold is included, before giving an order quantity.
+context:
+  scaffold_script: place-files.sh

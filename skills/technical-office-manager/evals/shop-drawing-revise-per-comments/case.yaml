@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: shop-drawing-revise-per-comments
+expected_outcome: |
+  A revised DXF (R01, AutoCAD 2000) with a 30x30 tile grid centred on the floor drain, setting-out/cut dimensions with every cut >= 0.15 (or the conflict reported), a 1% slope arrow to FD, IF05 replaced by FF5 with a legend entry, a mono PDF, and a separate comment-response file covering comments 1-4.
+context:
+  scaffold_script: place-files.sh

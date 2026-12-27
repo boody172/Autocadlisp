@@ -1,0 +1,5 @@
+Consultant review: TOILET FLOOR PLAN - REV 00 - Status: C (Revise & Resubmit)
+1. Floor tile layout not shown. Show the tile grid with setting-out dimensions and cuts.
+2. Floor slope not indicated. Show slope direction and % towards the floor drain.
+3. Tag "IF05" is not defined. Clarify the floor finish and provide a finishes legend.
+4. Tile layout to be centred on the floor drain.
