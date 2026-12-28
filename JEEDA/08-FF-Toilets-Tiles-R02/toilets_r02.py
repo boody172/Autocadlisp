@@ -421,12 +421,12 @@ def pat_floor(fx, fy):   # user's HT6002ET at scale 0.0005: joint centres on fx 
     x0, y0 = fx + 0.0005, fy - 0.0005
     return [[0.0, (x0, y0), (0.0, FM), [0.300, -0.001]], [0.0, (x0, y0 + 0.001), (0.0, FM), [0.300, -0.001]],
             [90.0, (x0, y0 + 0.001), (-FM, 0.0), [0.300, -0.001]], [90.0, (x0 - 0.001, y0 + 0.001), (-FM, 0.0), [0.300, -0.001]]]
-def lay(lo, hi, P, thr):
+def lay(lo, hi, P, thr, at='hi'):
     """joint-centre origin for a run lo..hi with tile pitch P: as few cut tiles as possible.
     exact fit -> no cut; remainder >= thr (1/3 tile) -> full tiles from lo, ONE cut at hi;
     smaller remainder (a sliver) -> TWO EQUAL cuts, one at each end"""
     W = hi - lo; n = math.floor((W + 0.0005) / P); r = W - n * P
-    if r < 0.006 or r >= thr: return lo      # up to 6 mm goes into the corner joints
+    if r < 0.006 or r >= thr: return lo if at == 'hi' else hi      # up to 6 mm goes into the corner joints
     return lo + (W - (n - 1) * P) / 2
 def segs(lo, hi, c0, P, lab):
     js = [c0 + k * P for k in range(-200, 200) if lo + 0.006 < c0 + k * P < hi - 0.006]
@@ -476,6 +476,12 @@ def ents_text_boxes(region, m=0.012):
         if b and region.intersects(box(*b)): res += text_boxes_of_dim(e)
     return res
 
+ZCUT = {'190C559': 'lo', '190C55A': 'lo', '1913F9C': 'lo'}   # user: cut at the other end (T1 SEC02 door-wall side, T1 SEC03, T3 SEC04)
+def tag_box(x, y, s_, h=0.035):
+    w = 0.6 * h * len(s_) + 0.03; hh = h + 0.025
+    t_ = add_text(x, y + hh / 2, s_, h=h)
+    pl([(x - w / 2, y), (x + w / 2, y), (x + w / 2, y + hh), (x - w / 2, y + hh)], True)
+    return t_
 # ---------------- 7. wall tile chain dims + hatches
 report = []
 for hz, (t, ax, mode, side) in ZONES.items():
@@ -484,15 +490,37 @@ for hz, (t, ax, mode, side) in ZONES.items():
     zg = zp.intersection(box(-1e9, f, 1e9, f + H))
     xs = [p[0] for p in ZPOLY[hz]]; XL, XR = min(xs), max(xs)
     if hz == '190C55A': XL = 5023.012
-    c0 = lay(XL, XR, WM, 0.20); cy0 = lay(f, f + H, HM, 0.10)
+    bl_ = zg.intersection(box(XL - 1, f + 0.01, XR + 1, f + 0.02)).bounds   # face at floor level (a box can make it narrower)
+    XLb, XRb = bl_[0], bl_[2]
+    c0 = lay(XLb, XRb, WM, 0.20, ZCUT.get(hz, 'hi')); cy0 = lay(f, f + H, HM, 0.10)
     x0, y0 = c0 + 0.001, cy0 + 0.001
     hs = segs(XL, XR, c0, WM, '%d@0.602'); vs = segs(f, f + H, cy0, HM, '%d@0.302')
+    hsb = segs(XLb, XRb, c0, WM, '%d')
     report.append((hz, t, [round(b_ - a_, 3) for a_, b_, _ in hs], [round(b_ - a_, 3) for a_, b_, _ in vs]))
-    yh = (vs[-1][0] + vs[-1][1]) / 2 if vs[-1][1] - vs[-1][0] < 0.9 else f + H - 0.15
+    cutx = [(a_, b_) for a_, b_, tx_ in hsb if tx_ is None and abs(b_ - a_ - WM) > 0.006]
+    cutx += [(a_, b_) for a_, b_, tx_ in hs if b_ > XRb + 0.01 or a_ < XLb - 0.01]   # pieces on a recess return above the box
+    cuty = [(a_, b_) for a_, b_, tx_ in vs if tx_ is None and abs(b_ - a_ - HM) > 0.006]
+    top_cut = bool(cuty) and abs(cuty[-1][1] - (f + H)) < 0.001
+    # horizontal chain one row below the top cut row (the top cut row carries its C.P mark)
+    yh = (cuty[-1][0] - HM / 2) if top_cut else f + H - 0.15
     for a_, b_, tx_ in hs: ldim((a_, yh), (b_, yh), (a_, yh), 0, tx_)
-    k_ = 0 if side == 'L' else -1
-    xv = (hs[k_][0] + hs[k_][1]) / 2 if hs[k_][1] - hs[k_][0] < 0.9 else (XL + 0.15 if side == 'L' else XR - 0.15)
+    # start side: the side without a cut (centre if both ends are cut)
+    cl = any(abs(a_ - XLb) < 0.001 for a_, b_ in cutx); cr = any(abs(b_ - XRb) < 0.001 for a_, b_ in cutx)
+    XL_, XR_ = XL, XR; XL, XR = XLb, XRb
+    if cl and not cr: xv = XR - WM / 2; spx = XR - 0.075
+    elif cr and not cl: xv = XL + WM / 2; spx = XL + 0.075
+    elif cl and cr: xv = cutx[0][1] + WM / 2; spx = cutx[0][1] + 0.075   # start = first full tile after the equal cut
+    else: xv = XL + WM / 2; spx = XL + 0.075
+    if hz == '1913121': xv = XL + 0.15          # clear of the NICHE label
     for a_, b_, tx_ in vs: ldim((xv, a_), (xv, b_), (xv, f), 90, tx_)
+    spy = (cuty[0][1] + 0.04) if (cuty and abs(cuty[0][0] - f) < 0.001) else f + 0.04
+    tag_box(spx, spy, 'S.P')
+    ycp = (cuty[0][1] + HM * 1.5) if (cuty and abs(cuty[0][0] - f) < 0.001) else f + HM * 1.5
+    for a_, b_ in cutx: tag_box((a_ + b_) / 2, ycp if b_ <= XRb + 0.01 and a_ >= XLb - 0.01 else f + 1.20 + HM, 'C.P')
+    for a_, b_ in cuty: tag_box(xv + 0.15, (a_ + b_) / 2 - 0.03, 'C.P')   # beside the vertical chain, clear of fixtures in the middle
+    # gypsum ceiling height where the section has none (Toilet 03)
+    XL, XR = XL_, XR_
+    if t == 'T3': ldim((XR, f), (XR, f + H), (XR + 0.22, f), 90)
     # holes
     hp = []
     for e in msp.query('LWPOLYLINE'):
@@ -515,6 +543,19 @@ for hz, (t, ax, mode, side) in ZONES.items():
         c = list(ring.coords)[:-1]; holes.append([(round(x_, 5), round(y_, 5)) for x_, y_ in c])
     make_hatch(outer, holes, 'HT600X3002ET', pat_wall(x0, y0), 'A-WALL Hatch')
 for r in report: print('wall', r)
+# door widths (user: Dim Door) - leaf 700 per the door block, above each door seen in a section
+for h_ in ('1902933', '1908A58', '19122A2'):
+    e_ = E(h_)
+    if e_ is not None and e_.is_alive:
+        b = bb(e_); cx = (b[0] + b[2]) / 2
+        ldim((cx - 0.35, b[3]), (cx + 0.35, b[3]), (cx - 0.35, b[3] + 0.10), 0)
+# Toilet 03 plan: north wall face steps 0.17 at the shower (user: x / y level difference)
+ldim((5014.04, 9.583), (5014.04, 9.752), (5013.96, 9.583), 90)
+# tile code instead of the long tile text (user: walls IF06, floors IF05)
+n_ = 0
+for e_ in list(msp.query('MTEXT')):
+    if 'CERAMIC' in e_.text.upper(): e_.text = 'IF06'; n_ += 1
+print('tile labels -> IF06', n_)
 
 # ---------------- 8. floor plans (toilet plans + First floor plan) hatches
 FLDIM = {'T1': (-25.175, 5018.357), 'T2': (-6.43, 5015.226), 'T3': (8.202, 5014.782)}
@@ -532,6 +573,12 @@ for t, (poly, (fx, fy)) in ROOMS.items():
     ROOMS[t] = (poly, (fx, fy)); print('floor', t, [round(b_ - a_, 3) for a_, b_, _ in segs(bx_[0], bx_[2], fx, FM, '%d')], [round(b_ - a_, 3) for a_, b_, _ in segs(bx_[1], bx_[3], fy, FM, '%d')])
     for a_, b_, tx_ in segs(hx[0], hx[2], fx, FM, '%d@0.301'): ldim((a_, yh), (b_, yh), (a_, yh), 0, tx_)
     for a_, b_, tx_ in segs(vy[1], vy[3], fy, FM, '%d@0.301'): ldim((xv, a_), (xv, b_), (xv, a_), 90, tx_)
+    gx = [(a_, b_) for a_, b_, tx_ in segs(bx_[0], bx_[2], fx, FM, '%d') if abs(b_ - a_ - FM) > 0.006 and tx_ is None]
+    gy = [(a_, b_) for a_, b_, tx_ in segs(bx_[1], bx_[3], fy, FM, '%d') if abs(b_ - a_ - FM) > 0.006 and tx_ is None]
+    sx = (gx[0][1] + 0.075) if len(gx) == 2 else bx_[0] + 0.075
+    tag_box(sx, bx_[1] + 0.09, 'S.P', h=0.03)
+    for a_, b_ in gx: tag_box((a_ + b_) / 2, bx_[1] + 0.30, 'C.P', h=0.03)
+    for a_, b_ in gy: tag_box(bx_[2] - 0.60, (a_ + b_) / 2 - 0.025, 'C.P', h=0.03)
 # clear existing plan hatches (T.S.P squares) under the new floor-dim texts
 fl_boxes = [bx for dm in DIMS_NEW[-18:] for bx in text_boxes_of_dim(dm, 0.01)]
 for e in list(msp.query('HATCH')):
