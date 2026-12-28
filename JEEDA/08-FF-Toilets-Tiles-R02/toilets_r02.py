@@ -45,6 +45,7 @@ ZONES = {
 }
 SHOWER = {'190C560': 5033.444, '190AB62': 5027.468, '1911D45': 5014.493}
 NICHE_EXTRA = {'1913121': [(5024.317, 3.9116, 5025.007, 4.3116)]}   # T3 SEC01 niche face (no tiles drawn over the opening)
+OPEN_INS = ['19043D3', '1902933', '1908A58', '19122A2']   # window W02 + the 3 doors seen in the sections
 FIX_INS = ['1904B3B', '19043D3', '1901D30', '1901D2E', '1901D2F', '191FAA7', '191FAD6', '1913242', '1913243', '1913244']
 
 ROOMS = {   # toilet plan floor polygons (tile face) + joint origin (x0, y0)
@@ -420,6 +421,25 @@ def pat_floor(fx, fy):   # user's HT6002ET at scale 0.0005: joint centres on fx 
     x0, y0 = fx + 0.0005, fy - 0.0005
     return [[0.0, (x0, y0), (0.0, FM), [0.300, -0.001]], [0.0, (x0, y0 + 0.001), (0.0, FM), [0.300, -0.001]],
             [90.0, (x0, y0 + 0.001), (-FM, 0.0), [0.300, -0.001]], [90.0, (x0 - 0.001, y0 + 0.001), (-FM, 0.0), [0.300, -0.001]]]
+def lay(lo, hi, P, thr):
+    """joint-centre origin for a run lo..hi with tile pitch P: as few cut tiles as possible.
+    exact fit -> no cut; remainder >= thr (1/3 tile) -> full tiles from lo, ONE cut at hi;
+    smaller remainder (a sliver) -> TWO EQUAL cuts, one at each end"""
+    W = hi - lo; n = math.floor((W + 0.0005) / P); r = W - n * P
+    if r < 0.006 or r >= thr: return lo      # up to 6 mm goes into the corner joints
+    return lo + (W - (n - 1) * P) / 2
+def segs(lo, hi, c0, P, lab):
+    js = [c0 + k * P for k in range(-200, 200) if lo + 0.006 < c0 + k * P < hi - 0.006]
+    pts = [lo] + js + [hi]; out_ = []; run = None
+    for a_, b_ in zip(pts, pts[1:]):
+        if abs(b_ - a_ - P) < 0.006:
+            if run: run[1] = b_; run[2] += 1
+            else: run = [a_, b_, 1]
+        else:
+            if run: out_.append((run[0], run[1], (lab % run[2]) if run[2] > 1 else None)); run = None
+            out_.append((a_, b_, None))
+    if run: out_.append((run[0], run[1], (lab % run[2]) if run[2] > 1 else None))
+    return out_
 PSCALE = {'HT600X3002ET': 0.001, 'HT6002ET': 0.0005}
 PANGLE = {'HT600X3002ET': 90.0, 'HT6002ET': 0.0}   # as the user's reference hatches in the HERE box
 def make_hatch(outer, holes, name, defin, layer):
@@ -460,27 +480,19 @@ def ents_text_boxes(region, m=0.012):
 report = []
 for hz, (t, ax, mode, side) in ZONES.items():
     f = FFL[t]; H = T3H if t == 'T3' else T12H
-    cb = 0.20 if t == 'T3' else 0.15
     zp = Polygon([(x, f if y < f + 0.05 else y) for x, y in ZPOLY[hz]]).buffer(0)
     zg = zp.intersection(box(-1e9, f, 1e9, f + H))
     xs = [p[0] for p in ZPOLY[hz]]; XL, XR = min(xs), max(xs)
     if hz == '190C55A': XL = 5023.012
-    x0 = ax - 0.300 if mode == 'tile' else ax + 0.001
-    c0 = x0 - 0.001                                   # a joint centre
-    jl = c0 + WM * math.ceil((XL + 0.005 - c0) / WM)
-    jr = c0 + WM * math.floor((XR - 0.005 - c0) / WM)
-    n = round((jr - jl) / WM)
-    report.append((hz, t, round(jl - XL, 3), n, round(XR - jr, 3)))
-    # chains
-    yh = f + H - (H - cb - 7 * HM) / 2
-    ldim((XL, yh), (jl, yh), (XL, yh), 0)
-    if n > 0: ldim((jl, yh), (jr, yh), (jl, yh), 0, text='%d@0.602' % n if n > 1 else None)
-    ldim((jr, yh), (XR, yh), (jr, yh), 0)
-    if n >= 2: xv = jl + 0.301 if side == 'L' else jr - 0.301
-    else: xv = XL + 0.10 if side == 'L' else XR - 0.10
-    ldim((xv, f), (xv, f + cb), (xv, f), 90)
-    ldim((xv, f + cb), (xv, f + cb + 7 * HM), (xv, f), 90, text='7@0.302')
-    ldim((xv, f + cb + 7 * HM), (xv, f + H), (xv, f), 90)
+    c0 = lay(XL, XR, WM, 0.20); cy0 = lay(f, f + H, HM, 0.10)
+    x0, y0 = c0 + 0.001, cy0 + 0.001
+    hs = segs(XL, XR, c0, WM, '%d@0.602'); vs = segs(f, f + H, cy0, HM, '%d@0.302')
+    report.append((hz, t, [round(b_ - a_, 3) for a_, b_, _ in hs], [round(b_ - a_, 3) for a_, b_, _ in vs]))
+    yh = (vs[-1][0] + vs[-1][1]) / 2 if vs[-1][1] - vs[-1][0] < 0.9 else f + H - 0.15
+    for a_, b_, tx_ in hs: ldim((a_, yh), (b_, yh), (a_, yh), 0, tx_)
+    k_ = 0 if side == 'L' else -1
+    xv = (hs[k_][0] + hs[k_][1]) / 2 if hs[k_][1] - hs[k_][0] < 0.9 else (XL + 0.15 if side == 'L' else XR - 0.15)
+    for a_, b_, tx_ in vs: ldim((xv, a_), (xv, b_), (xv, f), 90, tx_)
     # holes
     hp = []
     for e in msp.query('LWPOLYLINE'):
@@ -488,15 +500,20 @@ for hz, (t, ax, mode, side) in ZONES.items():
         b = bb(e)
         if b and zg.contains(box(*b)) and (b[2] - b[0]) > 0.3 and (b[3] - b[1]) > 0.3: hp.append(box(*b))
     for r in NICHE_EXTRA.get(hz, []): hp.append(box(*r))
-    for h in FIX_INS:
+    # like the user's reference: holes only for real openings (window / door / niche), none around texts or fixtures
+    for h in OPEN_INS:
         e = E(h)
         if e is not None and e.is_alive:
             b = bb(e)
-            if b and zg.intersects(box(*b)): hp.append(box(b[0] - 0.01, b[1] - 0.01, b[2] + 0.01, b[3] + 0.01))
-    hp += EXTRA_HOLES.get(hz, [])
-    hp += ents_text_boxes(zg)
-    outer = poly_pts(zg.simplify(0.0002))
-    make_hatch(outer, holes_from(hp, zg), 'HT600X3002ET', pat_wall(x0, f + cb), 'A-WALL Hatch')
+            if b and zg.intersects(box(*b)): hp.append(box(*b))
+    g_ = zg.difference(unary_union(hp)) if hp else zg
+    if g_.geom_type != 'Polygon': g_ = max(g_.geoms, key=lambda q: q.area)
+    g_ = g_.simplify(0.0002)
+    outer = poly_pts(g_)
+    holes = []
+    for ring in g_.interiors:
+        c = list(ring.coords)[:-1]; holes.append([(round(x_, 5), round(y_, 5)) for x_, y_ in c])
+    make_hatch(outer, holes, 'HT600X3002ET', pat_wall(x0, y0), 'A-WALL Hatch')
 for r in report: print('wall', r)
 
 # ---------------- 8. floor plans (toilet plans + First floor plan) hatches
@@ -511,8 +528,10 @@ for t, (poly, (fx, fy)) in ROOMS.items():
     P_ = Polygon(poly)
     hx = P_.intersection(LineString([(min(xs) - 1, yh), (max(xs) + 1, yh)])).bounds
     vy = P_.intersection(LineString([(xv, min(ys) - 1), (xv, max(ys) + 1)])).bounds
-    for a_, b_, tx_ in chain(hx[0], hx[2], fx): ldim((a_, yh), (b_, yh), (a_, yh), 0, tx_)
-    for a_, b_, tx_ in chain(vy[1], vy[3], fy): ldim((xv, a_), (xv, b_), (xv, a_), 90, tx_)
+    bx_ = P_.bounds; fx = lay(bx_[0], bx_[2], FM, 0.10); fy = lay(bx_[1], bx_[3], FM, 0.10)
+    ROOMS[t] = (poly, (fx, fy)); print('floor', t, [round(b_ - a_, 3) for a_, b_, _ in segs(bx_[0], bx_[2], fx, FM, '%d')], [round(b_ - a_, 3) for a_, b_, _ in segs(bx_[1], bx_[3], fy, FM, '%d')])
+    for a_, b_, tx_ in segs(hx[0], hx[2], fx, FM, '%d@0.301'): ldim((a_, yh), (b_, yh), (a_, yh), 0, tx_)
+    for a_, b_, tx_ in segs(vy[1], vy[3], fy, FM, '%d@0.301'): ldim((xv, a_), (xv, b_), (xv, a_), 90, tx_)
 # clear existing plan hatches (T.S.P squares) under the new floor-dim texts
 fl_boxes = [bx for dm in DIMS_NEW[-18:] for bx in text_boxes_of_dim(dm, 0.01)]
 for e in list(msp.query('HATCH')):
@@ -527,18 +546,7 @@ for t, (poly, (fx, fy)) in ROOMS.items():
     for off in ((0.0, 0.0),):
         ox, oy = off
         P = [(x + ox, y + oy) for x, y in poly]; rg = Polygon(P)
-        hp = [box(a + ox, b + oy, c + ox, d_ + oy) for a, b, c, d_ in PLAN_FIX[t]]
-        if t == 'T2': hp.append(box(DRAIN_T2[0] - .01 + ox, DRAIN_T2[1] - .01 + oy, DRAIN_T2[2] + .01 + ox, DRAIN_T2[3] + .01 + oy))
-        if off == (0.0, 0.0):
-            for h in PLAN_INS[t]:
-                b = bb(E(h)); hp.append(box(b[0] - 0.01, b[1] - 0.01, b[2] + 0.01, b[3] + 0.01))
-            hp += EXTRA_HOLES.get(t, [])
-        else:
-            for e in msp.query('INSERT'):
-                if 'Toilets' in e.dxf.name:
-                    b = bb(e)
-                    if b and rg.intersects(box(*b)): hp.append(box(b[0] - 0.01, b[1] - 0.01, b[2] + 0.01, b[3] + 0.01))
-        hp += ents_text_boxes(rg)
+        hp = []   # like the reference floor hatch: one boundary, no holes
         make_hatch(poly_pts(rg), holes_from(hp, rg), 'HT6002ET', pat_floor(fx + ox, fy + oy), 'A-FLOR-PATT')
     # floor chain dims (toilet plan only)
 print('new dims', len(DIMS_NEW))
