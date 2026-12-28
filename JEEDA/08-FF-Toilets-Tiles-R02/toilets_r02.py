@@ -21,8 +21,7 @@ def bb(e):
     return (b.extmin.x, b.extmin.y, b.extmax.x, b.extmax.y) if b.has_data else None
 
 # ---------------- layers
-if 'A-TILE-BNDRY' not in d.layers:
-    _l = d.layers.add('A-TILE-BNDRY', color=8); _l.dxf.plot = 0; _l.off()
+# (no boundary layer: hatches are free like the user's reference)
 for ln, c in (('A-WALL Hatch', 8), ('A-FLOR-PATT', 8), ('A-TILE-ANNO', 7)):
     if ln not in d.layers: d.layers.add(ln, color=c)
 
@@ -422,16 +421,17 @@ def pat_floor(fx, fy):   # user's HT6002ET at scale 0.0005: joint centres on fx 
     return [[0.0, (x0, y0), (0.0, FM), [0.300, -0.001]], [0.0, (x0, y0 + 0.001), (0.0, FM), [0.300, -0.001]],
             [90.0, (x0, y0 + 0.001), (-FM, 0.0), [0.300, -0.001]], [90.0, (x0 - 0.001, y0 + 0.001), (-FM, 0.0), [0.300, -0.001]]]
 PSCALE = {'HT600X3002ET': 0.001, 'HT6002ET': 0.0005}
+PANGLE = {'HT600X3002ET': 90.0, 'HT6002ET': 0.0}   # as the user's reference hatches in the HERE box
 def make_hatch(outer, holes, name, defin, layer):
-    h = msp.add_hatch(dxfattribs={'layer': layer, 'color': 256})
-    h.set_pattern_fill(name, color=256, angle=0.0, scale=1.0, style=0, pattern_type=2, definition=defin)
-    h.dxf.color = 256; h.dxf.pattern_scale = PSCALE[name]
-    pl = msp.add_lwpolyline(outer, close=True, dxfattribs={'layer': 'A-TILE-BNDRY'})
-    p = h.paths.add_polyline_path(outer, is_closed=True, flags=1); h.associate(p, [pl])
+    """same properties as the user's reference hatch: custom pattern by name, layer A-WALL Hatch, colour 18,
+    lineweight 0.15, style Outer, not associative (stretch it from its own grips), true metric scale"""
+    h = msp.add_hatch(dxfattribs={'layer': 'A-WALL Hatch', 'color': 18, 'lineweight': 15})
+    h.set_pattern_fill(name, color=18, angle=0.0, scale=1.0, style=1, pattern_type=2, definition=defin)
+    h.dxf.color = 18; h.dxf.pattern_scale = PSCALE[name]; h.dxf.pattern_angle = PANGLE[name]
+    h.paths.add_polyline_path(outer, is_closed=True, flags=1)
     for hol in holes:
-        pl = msp.add_lwpolyline(hol, close=True, dxfattribs={'layer': 'A-TILE-BNDRY'})
-        p = h.paths.add_polyline_path(hol, is_closed=True, flags=0); h.associate(p, [pl])
-    h.dxf.associative = 1
+        h.paths.add_polyline_path(hol, is_closed=True, flags=0)
+    h.dxf.associative = 0
     return h
 def poly_pts(g):
     c = list(g.exterior.coords)[:-1]
