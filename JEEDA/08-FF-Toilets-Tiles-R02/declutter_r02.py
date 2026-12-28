@@ -46,6 +46,22 @@ if e_ is not None:
     for a in ('defpoint2', 'defpoint3'):
         p = e_.dxf.get(a); e_.dxf.set(a, (p[0], p[1] + 0.012, p[2]))
     ov = e_.override(); ov.update({'dimrnd': 0.001, 'dimdec': 2, 'dimzin': 0}); ov.render()
+# T3 (Master): section 4 moved (user) from the door line x 5013.995 to x 5012.78, just in front of the basin
+DX4 = 5012.78 - 5013.9948
+for h_ in ('190AA5C', '190AA71', '190AA72', '190AA73', '190AA74', '190AA58', '190AA59', '190AA5A', '190AA5B', '190AA57'):
+    e_ = d.entitydb.get(h_)
+    if e_ is not None: e_.translate(DX4, 0, 0)
+# SEC 04 seen from the new line: WC / paper holder / hand shower are now behind the viewer,
+# and the south wall is cut solid (the door D05 is behind the viewer too)
+for h_ in ('1913244', '1913242', '1913243', '1913245',
+           '1913283', '1913284', '1913285', '1913286', '1913287', '1913288', '1913289', '191328C', '191328D', '191328E', '191328F'):
+    e_ = d.entitydb.get(h_)
+    if e_ is not None: d.modelspace().delete_entity(e_)
+src_ = d.entitydb.get('191312E')
+if src_ is not None:
+    w_ = src_.copy(); d.modelspace().add_entity(w_)
+    w_.paths.clear(); w_.paths.add_polyline_path([(5027.464, 2.712), (5027.614, 2.712), (5027.614, 4.913), (5027.464, 4.913)], is_closed=True, flags=1)
+    w_.dxf.associative = 0
 # specific: T3 plan door tag (oversized, on the door) -> standard size, left of 'AS APPROVED'
 c = d.entitydb.get('190A34B'); t = d.entitydb.get('190A149')
 if c is not None and t is not None:
