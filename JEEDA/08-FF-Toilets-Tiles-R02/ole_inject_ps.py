@@ -9,6 +9,7 @@ S, L = lines(src), lines(inp)
 ds, dt = ezdxf.readfile(src), ezdxf.readfile(inp)
 own_s = {ds.layouts.get(n).layout_key: n for n in names}
 own_t = {n: dt.layouts.get(n).layout_key for n in names}
+active = {n: dt.layouts.get(n).block_record.dxf.name.upper() == '*PAPER_SPACE' for n in names}
 del ds, dt
 frames = {n: [] for n in names}
 i = 0
@@ -37,7 +38,7 @@ for n in names:
         seed += 1; new += o
     # non-active paper space: before the ENDBLK owned by this block record; active: end of ENTITIES
     pos = None
-    for k in range(len(L) - 1):
+    for k in (range(len(L) - 1) if not active[n] else ()):
         if L[k].strip() == '0' and L[k + 1].strip() == 'ENDBLK':
             m = k + 2
             while L[m].strip() != '0':

@@ -40,6 +40,12 @@ for h_ in ('1908C23', '1908C24'):
 for h_ in ('1907AE2', '1907AE3'):
     e_ = d.entitydb.get(h_)
     if e_ is not None: m.delete_entity(e_)
+# T1 SEC01 ceiling-void dim started 12 mm low -> 2.42..3.07 like the other sections (slab soffit line at FFL+3.07)
+e_ = d.entitydb.get('1903BE1')
+if e_ is not None:
+    for a in ('defpoint2', 'defpoint3'):
+        p = e_.dxf.get(a); e_.dxf.set(a, (p[0], p[1] + 0.012, p[2]))
+    ov = e_.override(); ov.update({'dimrnd': 0.001, 'dimdec': 2, 'dimzin': 0}); ov.render()
 # specific: T3 plan door tag (oversized, on the door) -> standard size, left of 'AS APPROVED'
 c = d.entitydb.get('190A34B'); t = d.entitydb.get('190A149')
 if c is not None and t is not None:
