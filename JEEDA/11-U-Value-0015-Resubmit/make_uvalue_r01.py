@@ -78,7 +78,7 @@ P('', after=2)
 P('Notes:', True, after=1)
 for s in ('(1) Sloped concrete: average 70 mm (min. 30 mm at drains) per BOQ. k taken = 1.70 W/m.K (normal-weight concrete value) as a conservative upper bound until the lightweight mix data is confirmed; a lower k only reduces U.',
           '(2) Waterproofing coating (total 0.5 mm) is listed for completeness; its thermal resistance is negligible.',
-          '(3) Slab thickness 150 mm to be confirmed with the approved structural roof drawing; 160 mm would change U by less than 0.001.',
+          '(3) Roof slab taken 150 mm (conservative); a 160 mm slab gives a slightly lower U (0.237 W/m2.K).',
           '(4) Suspended gypsum board ceiling, its air cavity and paint are excluded (conservative).'):
     P(s, sz=9, after=1)
 P('', after=2)
