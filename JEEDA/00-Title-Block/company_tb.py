@@ -27,6 +27,7 @@ def add_company_tb(doc, sp, box, fields, logo_dir, style='AR', bold='ARB'):
     rep = {'3EDF': fields.get('dwg_no'), '3F1D': fields.get('dwg_type'), '5342': fields.get('date'),
            '3EE6': '{\\LMain CONTRACTOR}', '3F1C': '{\\LDRAWING TYPE}'}
     if fields.get('project'): rep['156B4'] = fields['project']
+    if fields.get('drawn_by'): rep['3EE0'] = fields['drawn_by']
     for t in TB['mtext']:
         if t['h'] in SKIP:
             continue
